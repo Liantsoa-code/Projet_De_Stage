@@ -74,6 +74,8 @@ class DemandeController extends Controller
             fputcsv($out, [
                 'N°', 'Demandeur', 'Email', 'Aire protégée', 'Titre du projet', 'Type de projet', 'Arrivée sur le terrain', 'Début des activités', 'Fin', 'Équipe',
                 'Statut', 'Soumise le', 'Décision le', 'Délai (jours)', 'Analyse', 'Contraintes',
+                // AJOUT RAPIDE : nouvelle colonne du CSV (sa valeur va à la même place dans la ligne plus bas)
+                // 'Matériel',
             ], ';');
             $verdicts = ['compatible' => 'Compatible', 'conditions' => 'Compatible sous conditions', 'conflit' => 'Conflit détecté'];
 
@@ -97,6 +99,8 @@ class DemandeController extends Controller
                         $decision && $d->date_soumission ? $d->date_soumission->copy()->startOfDay()->diffInDays($decision->copy()->startOfDay()) : '',
                         $verdicts[AnalyseDemande::verdict($d->resultats_analyse)],
                         count(AnalyseDemande::contraintesRelevees($d->resultats_analyse)),
+                        // AJOUT RAPIDE : valeur de la nouvelle colonne du CSV
+                        // $d->materiel,
                     ], ';');
                 }
             });
@@ -150,6 +154,12 @@ class DemandeController extends Controller
         if ($au = $request->date('au')) {
             $query->where('date_debut', '<=', $au->toDateString());
         }
+
+        // AJOUT RAPIDE : nouveau filtre de la liste (et de l'export CSV). L'ajouter aussi à 'filters' dans index()
+        // et dans useListFilters de Validateur/Demandes/Index.vue.
+        // if ($request->boolean('derogation')) {
+        //     $query->whereNotNull('derogation_motif');
+        // }
 
         return $query;
     }

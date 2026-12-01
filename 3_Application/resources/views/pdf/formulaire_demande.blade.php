@@ -77,6 +77,11 @@
     <p class="titre"><strong>Objectif(s) principal(aux) du projet :</strong></p>
     <div class="texte">{!! nl2br(e($demande->objectifs)) !!}</div>
 
+    {{-- AJOUT RAPIDE : nouveau champ dans le PDF (même texte que l'aperçu ApercuFormulaireDemande.vue)
+    <p class="titre"><strong>Matériel de prise de vue :</strong></p>
+    <div class="texte">{!! nl2br(e($demande->materiel)) !!}</div>
+    --}}
+
     <p class="titre"><strong>Aire(s) Protégée(s) concernée(s) :</strong></p>
     <table class="cases">
         @foreach ($sites->chunk(3) as $ligne)

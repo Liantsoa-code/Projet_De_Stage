@@ -23,9 +23,11 @@ Les règles de gestion traduisent les contraintes métiers de l'association Fana
 *   **RG17** : L'équipe arrive sur le terrain au plus tard le jour du début des activités. L'analyse automatique porte sur la période des activités ; l'arrivée sert au suivi (comptes à rebours, présence sur le terrain).
 *   **RG18** : Pour une demande, la plateforme prépare au plus un document officiel de chaque type (autorisation, cahier des charges, convention de collaboration), généré par au plus un validateur ou administrateur. Ses textes sont relus avant la validation, puis figés.
 *   **RG19** : Une aire protégée peut être illustrée par zéro à douze photos ; une photo n'appartient qu'à une seule aire protégée et disparaît avec elle. Une aire protégée peut aussi renvoyer vers une banque d'images complète, hébergée ailleurs.
-*   **RG20** : Un membre de l'équipe (observateur, validateur du site ou administrateur) peut signaler zéro à plusieurs problèmes sur une demande. Un signalement porte sur une seule demande et une seule partie du dossier ; il a au plus un auteur et est traité au plus une fois, par un validateur du site ou un administrateur. Le demandeur ne voit pas les signalements.
+*   **RG20** : Un membre de l'équipe (observateur, validateur du site ou administrateur) peut signaler zéro à plusieurs problèmes sur une demande. Un signalement porte sur une seule demande et une seule partie du dossier ; il a au plus un auteur et est traité au plus une fois, par un validateur du site ou un administrateur. Le demandeur est prévenu du point signalé par une notification, sans le nom de son auteur ; il ne voit ni la réponse ni le traitement.
 *   **RG21** : Un observateur consulte toutes les demandes envoyées, sur toutes les aires protégées, sans jamais prendre de décision.
 *   **RG22** : L'équipe dépose des documents de référence (chacun a au plus un auteur, conservé sans nom si son compte est supprimé) ; un modèle de document officiel a un titre unique.
+*   **RG23** : Une demande dont les activités tombent sur une période bloquante n'est envoyée que comme demande de dérogation, avec la justification du demandeur (pourquoi ces dates sont indispensables). Un validateur du site ou un administrateur l'accepte, propose d'autres dates ou la refuse ; hors dérogation, la justification reste vide.
+*   **RG24** : Une demande de complément vise une seule partie du dossier (coordonnées, informations sur la demande, point à clarifier, aire et dates, pièce manquante, pièce à remplacer ou autre) ; les autres décisions n'en visent aucune. Pour un point à clarifier, le demandeur répond dans les informations sur la demande. Une notification peut amener le demandeur à une étape du formulaire (coordonnées, projet, aire et période, pièces) ; sinon, elle ouvre la fiche de la demande.
 
 ---
 
@@ -74,6 +76,8 @@ Le dictionnaire des données recense de manière exhaustive toutes les informati
 | **precision_type** | Texte | Précision du type de projet lorsque le type la demande (« Autre ») |
 | **description_demande**| Texte long | Résumé du synopsis du projet |
 | **objectifs_projet** | Texte long | Objectif(s) principal(aux) du projet |
+| **clarification_demande** | Texte long | Réponse du demandeur à un point à clarifier demandé par le validateur |
+| **motif_derogation** | Texte long | Justification d'une demande de dérogation : pourquoi des dates sur une période bloquante sont indispensables (vide hors dérogation) |
 | **date_arrivee_terrain** | Date | Date d'arrivée de l'équipe sur le terrain, au plus tard le début des activités |
 | **date_debut_activite**| Date | Date prévue de début des activités |
 | **date_fin_activite**| Date | Date prévue de fin des activités |
@@ -90,6 +94,7 @@ Le dictionnaire des données recense de manière exhaustive toutes les informati
 | **type_document** | Texte court | Nom de la pièce requise fournie, tel qu'il était au moment du dépôt |
 | **id_historique** | Entier | Identifiant d'une entrée de l'historique des statuts |
 | **commentaire_statut**| Texte long | Motif, recommandation ou observation de validation |
+| **partie_a_completer** | Texte court | Partie du dossier visée par une demande de complément (coordonnées, informations, point à clarifier, aire et dates, pièce manquante, pièce à remplacer, autre) ; vide pour les autres décisions |
 | **date_changement** | DateHeure | Moment où le statut de la demande a été modifié |
 | **id_periode** | Entier | Identifiant d'une période de restriction |
 | **date_debut_periode**| Date | Date de début de la sensibilité écologique |
@@ -99,6 +104,7 @@ Le dictionnaire des données recense de manière exhaustive toutes les informati
 | **condition_proposee** | Texte | Condition proposée par l'analyse quand un séjour chevauche une période d'avertissement |
 | **id_notification** | Entier | Identifiant unique de la notification |
 | **contenu_notification**| Texte long | Message d'alerte ou d'information à afficher |
+| **etape_formulaire** | Texte court | Étape du formulaire de demande où la notification amène le demandeur (coordonnées, projet, aire et période, pièces) ; vide : fiche de la demande |
 | **lu_notification** | Booléen | Indique si l'utilisateur a consulté la notification |
 | **date_envoi** | DateHeure | Date de génération de la notification |
 | **id_document_officiel** | Entier | Identifiant d'un document officiel préparé pour une demande |

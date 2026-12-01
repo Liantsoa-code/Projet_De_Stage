@@ -10,7 +10,7 @@ class ProfileTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_profile_page_is_displayed(): void
+    public function test_la_page_de_profil_s_affiche(): void
     {
         $user = User::factory()->create();
 
@@ -21,7 +21,7 @@ class ProfileTest extends TestCase
         $response->assertOk();
     }
 
-    public function test_profile_information_can_be_updated(): void
+    public function test_les_informations_du_profil_peuvent_etre_modifiees(): void
     {
         $user = User::factory()->create();
 
@@ -43,7 +43,7 @@ class ProfileTest extends TestCase
         $this->assertNull($user->email_verified_at);
     }
 
-    public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
+    public function test_le_statut_de_verification_de_l_email_reste_inchange_si_l_adresse_ne_change_pas(): void
     {
         $user = User::factory()->create();
 
@@ -61,7 +61,7 @@ class ProfileTest extends TestCase
         $this->assertNotNull($user->refresh()->email_verified_at);
     }
 
-    public function test_user_can_delete_their_account(): void
+    public function test_l_utilisateur_peut_supprimer_son_compte(): void
     {
         $user = User::factory()->create();
 
@@ -79,7 +79,7 @@ class ProfileTest extends TestCase
         $this->assertNull($user->fresh());
     }
 
-    public function test_correct_password_must_be_provided_to_delete_account(): void
+    public function test_le_bon_mot_de_passe_est_exige_pour_supprimer_le_compte(): void
     {
         $user = User::factory()->create();
 

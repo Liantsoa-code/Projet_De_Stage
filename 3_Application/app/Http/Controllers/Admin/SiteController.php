@@ -87,6 +87,8 @@ class SiteController extends Controller
             'conditions' => 'array',
             'conditions.*.id' => 'nullable|integer',
             'conditions.*.libelle' => 'required|string|max:255',
+            // AJOUT RAPIDE : nouveau champ de la fiche (colonne de t_sites, dans Site::$fillable, saisi dans Sites/Create.vue et Edit.vue)
+            // 'superficie_ha' => 'nullable|integer|min:1',
         ], [
             'conditions.*.libelle.required' => 'Chaque règle doit avoir un texte.',
         ], [

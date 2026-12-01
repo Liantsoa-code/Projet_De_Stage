@@ -20,6 +20,8 @@ const optionsRole = [
     { value: 'validateur', label: 'Validateurs' },
     { value: 'admin', label: 'Administrateurs' },
     { value: 'observateur', label: 'Observateurs' },
+    // AJOUT RAPIDE : nouveau rôle dans le filtre (et son libellé dans la colonne « Rôle » plus bas)
+    // { value: 'guide', label: 'Guides' },
 ];
 
 const roleClass = (role) => ({

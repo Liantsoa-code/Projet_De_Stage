@@ -13,7 +13,7 @@ class EmailVerificationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_email_verification_screen_can_be_rendered(): void
+    public function test_l_ecran_de_verification_de_l_email_s_affiche(): void
     {
         $user = User::factory()->unverified()->create();
 
@@ -22,7 +22,7 @@ class EmailVerificationTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_email_can_be_verified(): void
+    public function test_l_email_peut_etre_verifie(): void
     {
         $user = User::factory()->unverified()->create();
 
@@ -41,7 +41,7 @@ class EmailVerificationTest extends TestCase
         $response->assertRedirect(route('dashboard', absolute: false).'?verified=1');
     }
 
-    public function test_email_is_not_verified_with_invalid_hash(): void
+    public function test_l_email_n_est_pas_verifie_avec_un_hash_invalide(): void
     {
         $user = User::factory()->unverified()->create();
 

@@ -294,6 +294,8 @@ class DemandeController extends Controller
             'date_debut' => $validated['date_debut'] ?? null,
             'date_fin' => $validated['date_fin'] ?? null,
             'equipe_nombre' => $validated['equipe_nombre'] ?? 1,
+            // AJOUT RAPIDE : nouveau champ enregistré à la création et à la modification (validé dans DemandeRequest)
+            // 'materiel' => $validated['materiel'] ?? null,
         ];
     }
 
@@ -341,6 +343,8 @@ class DemandeController extends Controller
                     'niveau_restriction' => $p->niveau_restriction,
                     'description' => $p->description,
                 ]),
+            // AJOUT RAPIDE : nouvelle donnée envoyée au formulaire (prop à déclarer dans defineProps de Demandes/Create.vue)
+            // 'materiels' => ['Drone', 'Trépied', 'Éclairage', 'Micro'],
         ];
     }
 
@@ -405,4 +409,16 @@ class DemandeController extends Controller
     {
         return Statut::where('code', $code)->value('id');
     }
+
+    // AJOUT RAPIDE : nouvelle action du demandeur. Ajouter sa route dans routes/web.php
+    // (Route::post('/demandes/{demande}/archiver', [DemandeController::class, 'archiver'])->name('demandes.archiver'))
+    // et, si besoin, une règle « archiver » dans DemandePolicy.
+    // public function archiver(Demande $demande)
+    // {
+    //     Gate::authorize('view', $demande);
+    //
+    //     $demande->update(['archivee' => true]);
+    //
+    //     return redirect()->route('demandes.index')->with('message', 'Demande archivée.');
+    // }
 }

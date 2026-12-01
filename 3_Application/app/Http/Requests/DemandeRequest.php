@@ -68,6 +68,9 @@ class DemandeRequest extends FormRequest
             'message_complement' => 'nullable|string|max:1000',
             'reprendre' => 'nullable|array',
             'reprendre.*' => 'integer',
+            // AJOUT RAPIDE : nouveau champ du formulaire. "$requis" = obligatoire à l'envoi, facultatif en brouillon.
+            // Penser au message dans messages(), au champ dans DemandeController::champsProjet() et à Demande::$fillable.
+            // 'materiel' => "$requis|string|max:500",
         ];
 
         // Pièces exigées par le type de projet choisi, hors celles déjà jointes ou reprises d'un autre dossier
@@ -104,6 +107,8 @@ class DemandeRequest extends FormRequest
             'date_fin.after_or_equal' => 'La date de fin doit être postérieure ou égale à la date de début.',
             'piece_identite.required' => 'Indiquez le numéro de votre CIN ou de votre passeport.',
             'engagement.accepted' => 'Acceptez les engagements du demandeur pour envoyer la demande.',
+            // AJOUT RAPIDE : message d'erreur d'un nouveau champ ('champ.regle' => 'texte affiché sous le champ')
+            // 'materiel.required' => 'Indiquez le matériel de prise de vue (drone, trépied…).',
         ];
 
         foreach ($this->typeDemande()?->documentsRequis ?? [] as $docRequis) {
@@ -138,6 +143,12 @@ class DemandeRequest extends FormRequest
                         . ' mois, de l\'arrivée sur le terrain à la fin des activités : fin au plus tard le ' . $limite->format('d/m/Y') . '.');
                 }
             },
+            // AJOUT RAPIDE : nouvelle règle de gestion vérifiée après les règles simples (comparaison entre champs…)
+            // function (Validator $validator) {
+            //     if ($this->estSoumission() && (int) $this->input('equipe_nombre') > 50) {
+            //         $validator->errors()->add('equipe_nombre', 'Une équipe ne peut pas dépasser 50 personnes.');
+            //     }
+            // },
         ];
     }
 

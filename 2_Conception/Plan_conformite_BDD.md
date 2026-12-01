@@ -78,7 +78,7 @@ Un seul écart a été relevé : `demandes.statut_id` était déclaré `RESTRICT
 
 ### À faire vous-même
 
-- [ ] **Régénérer `Base.pdf`** : collez [schema.dbml](../3_Application/database/schema.dbml) sur [dbdiagram.io](https://dbdiagram.io), puis réexportez le PDF. L'actuel ne contient pas `documents_requis`, `regles_specifiques` ni les RESTRICT.
+- [x] **Régénérer `Base.pdf`** (fait le 17/11, voir section 8) : collez [schema.dbml](../3_Application/database/schema.dbml) sur [dbdiagram.io](https://dbdiagram.io), puis réexportez le PDF. L'actuel ne contient pas `documents_requis`, `regles_specifiques` ni les RESTRICT.
 - [ ] **Tester à l'écran** l'admin des types (`/admin/type-demandes`) : ajouter, renommer et retirer une pièce ou une règle. Puis le formulaire de demande avec ses pièces jointes.
 - [ ] **Sur toute autre machine**, recréer la base : `php artisan db:wipe`, puis `php artisan migrate`, puis recharger le jeu de test (voir section 6 : `migrate:fresh` seul ne supprime pas les anciennes tables sans préfixe).
 - [ ] **Commiter** les changements une fois vérifiés.
@@ -174,5 +174,34 @@ De nouvelles fonctionnalités ont changé la base : annulation d'une demande par
 
 ### À faire vous-même
 
-- [ ] **Régénérer `Base.pdf`** à partir de [schema.dbml](../3_Application/database/schema.dbml) sur [dbdiagram.io](https://dbdiagram.io) (il manque aussi les tables du 03/11).
-- [ ] **Mettre à jour le mémoire** : remplacer l'ancien MCD par [MCD.png](MCD.png) et reprendre les règles RG15 à RG22.
+- [x] **Régénérer `Base.pdf`** à partir de [schema.dbml](../3_Application/database/schema.dbml) sur [dbdiagram.io](https://dbdiagram.io) (fait le 17/11, voir section 8).
+- [x] **Mettre à jour le mémoire** : remplacer l'ancien MCD par [MCD.png](MCD.png) et reprendre les règles RG15 à RG22.
+
+---
+
+## 8. Dérogation et complément ciblé (16/11/2026, conception remise en phase le 17/11)
+
+Deux migrations ont ajouté quatre colonnes, sans nouvelle table ni nouvelle clé étrangère.
+
+| Migration | Changement | Règle |
+|---|---|---|
+| `2026_11_16_100000_ajouter_partie_complement_et_etape_notifications` | `t_demandes.clarification` (réponse à un point à clarifier) ; `t_historique_statuts.partie` (partie visée par un complément, CHECK sur 7 valeurs, vide pour les autres décisions) ; `t_notifications.etape` (étape du formulaire à ouvrir, CHECK sur 4 valeurs) | RG24 |
+| `2026_11_16_110000_ajouter_derogation_demandes` | `t_demandes.derogation_motif` (justification d'une demande de dérogation sur une période bloquante) | RG23 |
+
+### Ce qui a été mis à jour dans la conception
+
+- [x] [Etape1_Analyse_Besoins.md](../1_Gestion_Projet/Etape1_Analyse_Besoins.md) : **RG23** (dérogation) et **RG24** (complément ciblé, étape d'une notification) ajoutées ; RG20 corrigée (le demandeur est prévenu d'un signalement, sans le nom de l'auteur) ; dictionnaire complété (clarification_demande, motif_derogation, partie_a_completer, etape_formulaire).
+- [x] **MCD** ([mcd.mcd](mcd.mcd), [MCD.svg](MCD.svg), [MCD.png](MCD.png)) : les quatre attributs ajoutés à DEMANDE, HISTORIQUE_STATUT et NOTIFICATION. La disposition ([mcd_geo.json](mcd_geo.json)) est inchangée : toujours 17 entités, 24 associations, aucun croisement. Le PNG est rendu par Edge sans interface (`--headless --force-device-scale-factor=2`), pour garder les polices du SVG.
+- [x] [Conception_BDD.md](Conception_BDD.md) : entités, MLD, 3NF des nouvelles colonnes, correspondance dictionnaire → colonnes, types et deux CHECK de plus.
+- [x] [base_de_donnees.sql](base_de_donnees.sql) : les quatre colonnes et les deux CHECK.
+- [x] [regle.txt](../1_Gestion_Projet/regle.txt) : modèle de données actuel.
+
+### Vérifications
+
+- [x] **Script MPD identique à la base migrée** : exécuté sur une base temporaire puis comparé automatiquement (18 tables, **153 colonnes**, 51 lignes d'index, 25 clés étrangères avec leurs règles, **12 CHECK**) — **aucun écart** ; la base temporaire a ensuite été supprimée.
+
+### Diagramme physique et mémoire
+
+- [x] **[schema.dbml](../3_Application/database/schema.dbml) corrigé** pour dbdiagram.io : deux apostrophes non échappées (« d'un », « l'impression ») coupaient les notes et bloquaient tout l'affichage.
+- [x] **[Base.pdf](../Base.pdf) régénéré** sur dbdiagram.io : 18 tables métier avec les colonnes du 16/11.
+- [x] **Mémoire** : la Figure 22 est le schéma physique ([schema_bdd.png](schema_bdd.png), découpé dans la première page de Base.pdf) ; le MCD passe en annexe 3 (« Modèles conceptuel et logique des données », Figure 40), et les renvois du texte suivent.

@@ -87,7 +87,7 @@ class DashboardTest extends TestCase
         return $demande;
     }
 
-    public function test_validateur_file_is_sorted_by_urgency_and_limited_to_his_sites(): void
+    public function test_la_file_du_validateur_est_triee_par_urgence_et_limitee_a_ses_sites(): void
     {
         $normal = $this->makeDemande('soumise');
         $retard = $this->makeDemande('en_analyse', ['date_soumission' => now()->subDays(10)]);
@@ -116,7 +116,7 @@ class DashboardTest extends TestCase
             );
     }
 
-    public function test_main_statistics_count_received_pending_and_validated_requests(): void
+    public function test_les_statistiques_principales_comptent_les_demandes_recues_en_attente_et_validees(): void
     {
         $this->makeDemande('soumise');
         $this->makeDemande('en_analyse');
@@ -148,7 +148,7 @@ class DashboardTest extends TestCase
             );
     }
 
-    public function test_validateur_sees_his_activity_of_the_month(): void
+    public function test_le_validateur_voit_son_activite_du_mois(): void
     {
         $this->decision('validee', 2);
         $this->decision('rejetee', 4, 'Pièce manquante');
@@ -163,7 +163,7 @@ class DashboardTest extends TestCase
             );
     }
 
-    public function test_admin_sees_service_quality_with_validation_rate_on_decided_files_only(): void
+    public function test_l_admin_voit_la_qualite_de_service_avec_le_taux_de_validation_sur_les_seuls_dossiers_decides(): void
     {
         $this->decision('validee', 6);
         $this->decision('validee', 2, 'Préciser le protocole');
@@ -185,7 +185,7 @@ class DashboardTest extends TestCase
             );
     }
 
-    public function test_admin_sees_organisation_and_field_presence(): void
+    public function test_l_admin_voit_l_organisation_et_la_presence_sur_le_terrain(): void
     {
         // Séjour en cours : 4 personnes pendant 4 jours
         $this->makeDemande('validee', [
@@ -207,7 +207,7 @@ class DashboardTest extends TestCase
             );
     }
 
-    public function test_received_requests_add_up_including_withdrawn_ones_and_per_protected_area(): void
+    public function test_les_demandes_recues_s_additionnent_retirees_comprises_et_par_aire_protegee(): void
     {
         $this->makeDemande('soumise');
         $this->makeDemande('a_completer');
@@ -236,7 +236,7 @@ class DashboardTest extends TestCase
             );
     }
 
-    public function test_period_limits_flow_indicators_to_requests_sent_during_it(): void
+    public function test_la_periode_limite_les_indicateurs_de_flux_aux_demandes_envoyees_pendant_celle_ci(): void
     {
         $this->decision('validee', 3);
         $this->makeDemande('soumise');
@@ -268,7 +268,7 @@ class DashboardTest extends TestCase
             );
     }
 
-    public function test_invalid_period_is_ignored_and_reversed_bounds_are_swapped(): void
+    public function test_une_periode_invalide_est_ignoree_et_des_bornes_inversees_sont_permutees(): void
     {
         $this->actingAs($this->admin)
             ->get(route('dashboard', ['du' => '2026-02-31', 'au' => 'demain']))
@@ -285,7 +285,7 @@ class DashboardTest extends TestCase
             );
     }
 
-    public function test_attendance_over_a_period_only_counts_days_inside_it(): void
+    public function test_la_frequentation_sur_une_periode_ne_compte_que_ses_propres_jours(): void
     {
         // 4 personnes sur place 10 jours, dont 3 dans la période
         $this->makeDemande('validee', [
@@ -302,7 +302,7 @@ class DashboardTest extends TestCase
             );
     }
 
-    public function test_activity_report_pdf_is_for_admin_and_observer_only(): void
+    public function test_le_rapport_d_activite_pdf_est_reserve_a_l_admin_et_a_l_observateur(): void
     {
         $this->decision('validee', 3);
         $observateur = User::factory()->create(['role' => 'observateur']);
@@ -318,7 +318,7 @@ class DashboardTest extends TestCase
         $this->actingAs($this->demandeur)->get(route('dashboard.rapport'))->assertForbidden();
     }
 
-    public function test_team_is_on_site_from_its_arrival_before_activities(): void
+    public function test_l_equipe_est_sur_site_des_son_arrivee_avant_les_activites(): void
     {
         // Arrivée hier, activités dans 2 jours : l'équipe est déjà sur le terrain (2 personnes × 5 jours)
         $this->makeDemande('validee', [
@@ -336,7 +336,7 @@ class DashboardTest extends TestCase
                 ->where('frequentation.0.personnes_jours', 10));
     }
 
-    public function test_demandeur_sees_missing_documents_and_usual_delay(): void
+    public function test_le_demandeur_voit_les_pieces_manquantes_et_le_delai_habituel(): void
     {
         $brouillon = $this->makeDemande('brouillon');
         Document::create(['demande_id' => $brouillon->id, 'nom_fichier' => 'p.pdf', 'chemin' => 'x', 'document_requis_id' => $this->type->documentsRequis->first()->id, 'type_document' => 'Protocole']);

@@ -142,7 +142,7 @@ CREATE TABLE t_regles_specifiques (
     CONSTRAINT t_regles_specifiques_type_demande_id_foreign FOREIGN KEY (type_demande_id) REFERENCES t_type_demandes (id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── Demandes d'autorisation (RG02, RG03, RG05, RG07, RG16, RG17) ──
+-- ── Demandes d'autorisation (RG02, RG03, RG05, RG07, RG16, RG17, RG23, RG24) ──
 CREATE TABLE t_demandes (
     id                BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id           BIGINT UNSIGNED NOT NULL,
@@ -153,7 +153,9 @@ CREATE TABLE t_demandes (
     type_precision    VARCHAR(150) NULL,        -- précision du type « Autre »
     description       TEXT NULL,                -- résumé du synopsis
     objectifs         TEXT NULL,
-    date_arrivee      DATE NULL,                -- arrivée de l'équipe sur le terrain (RG17)
+    clarification     TEXT NULL,                -- réponse à un point à clarifier (complément, RG24)
+    derogation_motif  TEXT NULL,                -- justification d'une demande de dérogation (RG23) ; vide hors dérogation
+    date_arrivee     DATE NULL,                -- arrivée de l'équipe sur le terrain (RG17)
     date_debut        DATE NULL,                -- début des activités, facultatif tant que la demande est un brouillon
     date_fin          DATE NULL,                -- fin des activités
     equipe_nombre     INT NOT NULL DEFAULT 1,
@@ -196,7 +198,7 @@ CREATE TABLE t_documents (
     CONSTRAINT t_documents_document_requis_id_foreign FOREIGN KEY (document_requis_id) REFERENCES t_documents_requis (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── Historique des changements de statut (RG09) ──
+-- ── Historique des changements de statut (RG09, RG24) ──
 CREATE TABLE t_historique_statuts (
     id                BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     demande_id        BIGINT UNSIGNED NOT NULL,
@@ -204,6 +206,7 @@ CREATE TABLE t_historique_statuts (
     ancien_statut_id  BIGINT UNSIGNED NULL,     -- vide pour une demande soumise directement
     nouveau_statut_id BIGINT UNSIGNED NOT NULL,
     commentaire       TEXT NULL,
+    partie            VARCHAR(20) NULL,         -- partie à compléter d'un complément ; vide pour les autres décisions
     date_changement   TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_at        TIMESTAMP NULL,
     updated_at        TIMESTAMP NULL,
@@ -215,8 +218,9 @@ CREATE TABLE t_historique_statuts (
     CONSTRAINT t_historique_statuts_demande_id_foreign FOREIGN KEY (demande_id) REFERENCES t_demandes (id) ON DELETE CASCADE,
     CONSTRAINT t_historique_statuts_user_id_foreign FOREIGN KEY (user_id) REFERENCES t_users (id) ON DELETE SET NULL,
     CONSTRAINT t_historique_statuts_ancien_statut_id_foreign FOREIGN KEY (ancien_statut_id) REFERENCES t_statuts (id),
-    CONSTRAINT t_historique_statuts_nouveau_statut_id_foreign FOREIGN KEY (nouveau_statut_id) REFERENCES t_statuts (id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    CONSTRAINT t_historique_statuts_nouveau_statut_id_foreign FOREIGN KEY (nouveau_statut_id) REFERENCES t_statuts (id),
+    CONSTRAINT chk_t_historique_statuts_partie CHECK (partie IS NULL OR partie IN ('demandeur', 'projet', 'clarification', 'sejour', 'piece_manquante', 'piece_a_remplacer', 'autre'))
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ── Périodes sensibles (RG11) ──
 CREATE TABLE t_periode_sensibles (
@@ -235,12 +239,13 @@ CREATE TABLE t_periode_sensibles (
     CONSTRAINT chk_t_periode_sensibles_dates CHECK (date_fin >= date_debut)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── Notifications (RG12) ──
+-- ── Notifications (RG12, RG24) ──
 CREATE TABLE t_notifications (
     id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     user_id    BIGINT UNSIGNED NOT NULL,
     demande_id BIGINT UNSIGNED NULL,
     contenu    TEXT NOT NULL,
+    etape      VARCHAR(20) NULL,               -- étape du formulaire à ouvrir ; vide : fiche de la demande
     lu         TINYINT(1) NOT NULL DEFAULT 0,
     date_envoi TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_at TIMESTAMP NULL,
@@ -251,10 +256,12 @@ CREATE TABLE t_notifications (
     KEY t_notifications_user_lu_envoi_index (user_id, lu, date_envoi),
     KEY t_notifications_demande_id_foreign (demande_id),
     CONSTRAINT t_notifications_user_id_foreign FOREIGN KEY (user_id) REFERENCES t_users (id) ON DELETE CASCADE,
-    CONSTRAINT t_notifications_demande_id_foreign FOREIGN KEY (demande_id) REFERENCES t_demandes (id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    CONSTRAINT t_notifications_demande_id_foreign FOREIGN KEY (demande_id) REFERENCES t_demandes (id) ON DELETE CASCADE,
+    CONSTRAINT chk_t_notifications_etape CHECK (etape IS NULL OR etape IN ('demandeur', 'projet', 'aire', 'pieces'))
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ── Signalements internes à l'équipe (RG20) ; ouvert tant que traite_le est vide ──
+-- ── Signalements de l'équipe (RG20) ; ouvert tant que traite_le est vide ──
+-- Le demandeur est prévenu du point signalé par notification, sans le nom de l'auteur.
 CREATE TABLE t_signalements (
     id         BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
     demande_id BIGINT UNSIGNED NOT NULL,

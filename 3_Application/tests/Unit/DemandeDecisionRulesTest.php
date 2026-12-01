@@ -33,7 +33,7 @@ class DemandeDecisionRulesTest extends TestCase
         ]);
     }
 
-    public function test_notifiable_deciders_exclude_creator_and_include_other_admin_for_admin_demande(): void
+    public function test_les_decideurs_a_notifier_excluent_le_createur_et_incluent_l_autre_admin_pour_une_demande_d_admin(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $otherAdmin = User::factory()->create(['role' => 'admin']);
@@ -49,7 +49,7 @@ class DemandeDecisionRulesTest extends TestCase
         $this->assertNotContains($admin->id, $ids);
     }
 
-    public function test_notifiable_deciders_for_demande_classique_are_admins_and_site_validateurs(): void
+    public function test_les_decideurs_a_notifier_d_une_demande_classique_sont_les_admins_et_les_validateurs_du_site(): void
     {
         $demandeur = User::factory()->create(['role' => 'demandeur']);
         $admin = User::factory()->create(['role' => 'admin']);

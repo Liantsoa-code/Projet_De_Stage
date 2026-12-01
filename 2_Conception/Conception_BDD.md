@@ -6,8 +6,8 @@ Ce document suit la démarche de [Demarche_conception_bdd.docx](Demarche_concept
 
 | # | Étape | Livrable |
 |---|---|---|
-| 1 | Analyse des besoins | Règles de gestion RG01 à RG22 et dictionnaire des données : [Etape1_Analyse_Besoins.md](../1_Gestion_Projet/Etape1_Analyse_Besoins.md) |
-| 2 | Modèle conceptuel (MCD) | [MCD.svg](MCD.svg) (et [MCD.png](MCD.png) pour le mémoire), source [mcd.mcd](mcd.mcd) et [section 2](#2-modèle-conceptuel-mcd) |
+| 1 | Analyse des besoins | Règles de gestion RG01 à RG24 et dictionnaire des données : [Etape1_Analyse_Besoins.md](../1_Gestion_Projet/Etape1_Analyse_Besoins.md) |
+| 2 | Modèle conceptuel (MCD) | [MCD.svg](MCD.svg) (et [MCD.png](MCD.png), annexe 3 du mémoire), source [mcd.mcd](mcd.mcd) et [section 2](#2-modèle-conceptuel-mcd) |
 | 3 | Modèle logique (MLD) | [Section 3](#3-modèle-logique-mld) |
 | 4 | Normalisation | [Section 4](#4-normalisation) |
 | 5 | Modèle physique (MPD) | [base_de_donnees.sql](base_de_donnees.sql), [schema.dbml](../3_Application/database/schema.dbml) et [section 5](#5-modèle-physique-mpd) |
@@ -26,6 +26,7 @@ Les règles de gestion et le dictionnaire des données sont dans [Etape1_Analyse
 - **RG18** : au plus un document officiel de chaque type par demande. C'est une contrainte d'unicité sur le couple (demande, type).
 - **RG20** : un signalement a sa vie propre (auteur, date, réponse, traitement). Comme l'historique, c'est une entité, pas un attribut de la demande.
 - **RG21** : l'observateur est un rôle de plus (RG01) ; il ne change pas la structure, seulement les droits, appliqués par l'application.
+- **RG23** et **RG24** : la justification d'une dérogation et la réponse à un point à clarifier sont des propriétés de la demande ; la partie visée par un complément appartient à la décision (l'entrée d'historique), et l'étape du formulaire à ouvrir appartient à la notification. Ce sont des attributs, pas de nouvelles entités. La partie et l'étape sont des listes fermées, contrôlées par un CHECK à l'étape 5.
 
 ## 2. Modèle conceptuel (MCD)
 
@@ -49,11 +50,11 @@ Les attributs sont ceux du dictionnaire des données.
 | TYPE_DEMANDE | id_type_demande | libelle_type, precision_requise |
 | DOCUMENT_REQUIS | id_document_requis | libelle_document_requis, reutilisable |
 | REGLE_SPECIFIQUE | id_regle | libelle_regle |
-| DEMANDE | id_demande | titre_projet, precision_type, description_demande, objectifs_projet, date_arrivee_terrain, date_debut_activite, date_fin_activite, nombre_personnes, date_soumission, resultats_analyse |
+| DEMANDE | id_demande | titre_projet, precision_type, description_demande, objectifs_projet, clarification_demande, motif_derogation, date_arrivee_terrain, date_debut_activite, date_fin_activite, nombre_personnes, date_soumission, resultats_analyse |
 | DOCUMENT | id_document | nom_fichier, chemin_fichier, type_document |
-| HISTORIQUE_STATUT | id_historique | commentaire_statut, date_changement |
+| HISTORIQUE_STATUT | id_historique | commentaire_statut, partie_a_completer, date_changement |
 | PERIODE_SENSIBLE | id_periode | date_debut_periode, date_fin_periode, description_periode, niveau_restriction, condition_proposee |
-| NOTIFICATION | id_notification | contenu_notification, lu_notification, date_envoi |
+| NOTIFICATION | id_notification | contenu_notification, etape_formulaire, lu_notification, date_envoi |
 | DOCUMENT_OFFICIEL | id_document_officiel | type_document_officiel, contenu_document_officiel |
 | SIGNALEMENT | id_signalement | partie_concernee, message_signalement, date_signalement, reponse_signalement, date_traitement |
 | DOCUMENT_REFERENCE | id_document_reference | titre_document_reference, description_document_reference, nom_fichier_reference, chemin_reference, type_mime, taille_fichier |
@@ -116,11 +117,11 @@ Les noms sont ceux du schéma réel. **Convention de nommage** : chaque table po
 - **t_type_demandes** (<u>id</u>, libelle, precision_requise)
 - **t_documents_requis** (<u>id</u>, #type_demande_id, libelle, reutilisable)
 - **t_regles_specifiques** (<u>id</u>, #type_demande_id, libelle)
-- **t_demandes** (<u>id</u>, #user_id, #site_id, #type_demande_id, #statut_id, titre, type_precision, description, objectifs, date_arrivee, date_debut, date_fin, equipe_nombre, date_soumission, resultats_analyse)
+- **t_demandes** (<u>id</u>, #user_id, #site_id, #type_demande_id, #statut_id, titre, type_precision, description, objectifs, clarification, derogation_motif, date_arrivee, date_debut, date_fin, equipe_nombre, date_soumission, resultats_analyse)
 - **t_documents** (<u>id</u>, #demande_id, #document_requis_id (*), nom_fichier, chemin, type_document)
-- **t_historique_statuts** (<u>id</u>, #demande_id, #user_id (*), #ancien_statut_id (*), #nouveau_statut_id, commentaire, date_changement)
+- **t_historique_statuts** (<u>id</u>, #demande_id, #user_id (*), #ancien_statut_id (*), #nouveau_statut_id, commentaire, partie, date_changement)
 - **t_periode_sensibles** (<u>id</u>, #site_id, date_debut, date_fin, description, niveau_restriction, condition_proposee)
-- **t_notifications** (<u>id</u>, #user_id, #demande_id (*), contenu, lu, date_envoi)
+- **t_notifications** (<u>id</u>, #user_id, #demande_id (*), contenu, etape, lu, date_envoi)
 - **t_documents_officiels** (<u>id</u>, #demande_id, #genere_par (*), type, contenu) — un document de chaque type par demande (UNIQUE `demande_id, type`)
 - **t_signalements** (<u>id</u>, #demande_id, #user_id (*), partie, message, reponse, #traite_par (*), traite_le)
 - **t_documents_reference** (<u>id</u>, #user_id (*), titre, description, nom_fichier, chemin, type_mime, taille)
@@ -160,16 +161,17 @@ On a cherché, table par table, un attribut non-clé qui dépendrait d'un autre 
 - `t_demandes.date_arrivee` dépend de la demande, comme les dates d'activités ; elle n'est pas calculée à partir d'elles.
 - `t_signalements` : la réponse, son auteur (`traite_par`) et sa date (`traite_le`) décrivent le traitement du signalement ; ils dépendent du signalement et non de la demande. L'état « ouvert » n'est pas stocké : il se déduit de `traite_le` vide.
 - `t_photos_site` : chemins, dimensions, légende, crédit et rang dépendent de la photo, et non de l'aire protégée.
+- `t_demandes.clarification` et `derogation_motif` sont des réponses du demandeur sur **sa** demande : elles dépendent de la demande seule. `t_historique_statuts.partie` dépend de la décision (un dossier peut être renvoyé plusieurs fois, pour des parties différentes) ; elle n'est pas recopiée dans la demande, qui retrouve la partie en cours dans la dernière entrée « à compléter ». `t_notifications.etape` dépend de la notification : deux notifications sur la même demande peuvent mener à des étapes différentes.
 
-**Le schéma est en 3NF.** Les seules redondances sont les trois dénormalisations décrites en section 6. Les tables ajoutées avec la convention, les photos et les signalements n'en introduisent pas de nouvelle.
+**Le schéma est en 3NF.** Les seules redondances sont les trois dénormalisations décrites en section 6. Les tables ajoutées avec la convention, les photos et les signalements, et les colonnes de la dérogation et du complément ciblé, n'en introduisent pas de nouvelle.
 
 ## 5. Modèle physique (MPD)
 
 - **SGBD** : MySQL 8.0.16+ ou MariaDB 10.2+ (InnoDB, utf8mb4).
 - **Source de vérité** : les migrations Laravel de [database/migrations/](../3_Application/database/migrations/), une par table (ou groupe de tables liées), qui créent directement l'état final avec ses contraintes.
 - **Nommage** : préfixe `t_` sur **toutes** les tables, y compris les tables techniques de Laravel (`t_sessions`, `t_cache`, `t_cache_locks`, `t_jobs`, `t_job_batches`, `t_failed_jobs`, `t_password_reset_tokens`, `t_migrations`), déclarées dans la configuration de l'application.
-- **Script lisible** : [base_de_donnees.sql](base_de_donnees.sql). Le 04/11/2026, il a été exécuté sur une base temporaire et comparé automatiquement à la base migrée : 18 tables métier, 149 colonnes (types, valeurs par défaut, interclassement), 51 lignes d'index, 25 clés étrangères avec leurs règles ON DELETE et 10 CHECK, **sans aucun écart** ; il insère aussi les 7 statuts.
-- **Diagramme** : [schema.dbml](../3_Application/database/schema.dbml), à coller sur dbdiagram.io.
+- **Script lisible** : [base_de_donnees.sql](base_de_donnees.sql). Le 17/11/2026, il a été exécuté sur une base temporaire et comparé automatiquement à la base migrée : 18 tables métier, 153 colonnes (types, valeurs par défaut, interclassement), 51 lignes d'index, 25 clés étrangères avec leurs règles ON DELETE et 12 CHECK, **sans aucun écart** ; il insère aussi les 7 statuts.
+- **Diagramme** : [schema.dbml](../3_Application/database/schema.dbml), à coller sur dbdiagram.io, exporté dans [Base.pdf](../Base.pdf). Sa première page, sans les marges ni le logo, donne [schema_bdd.png](schema_bdd.png) : c'est la Figure 22 du mémoire (le MCD y est en annexe 3).
 
 ### Correspondance dictionnaire → colonnes
 
@@ -183,13 +185,13 @@ Le framework impose quelques noms anglais pour les comptes. Les autres noms repr
 | libelle_condition_site | t_conditions_site.libelle |
 | chemin_photo, chemin_vignette, largeur_photo, hauteur_photo, legende_photo, credit_photo, ordre_photo | t_photos_site.chemin, chemin_vignette, largeur, hauteur, legende, credit, ordre |
 | libelle_type, precision_requise | t_type_demandes.libelle, precision_requise |
-| titre_projet, precision_type, description_demande, objectifs_projet, date_arrivee_terrain, date_debut_activite, date_fin_activite, nombre_personnes | t_demandes.titre, type_precision, description, objectifs, date_arrivee, date_debut, date_fin, equipe_nombre |
+| titre_projet, precision_type, description_demande, objectifs_projet, clarification_demande, motif_derogation, date_arrivee_terrain, date_debut_activite, date_fin_activite, nombre_personnes | t_demandes.titre, type_precision, description, objectifs, clarification, derogation_motif, date_arrivee, date_debut, date_fin, equipe_nombre |
 | code_statut, libelle_statut, description_statut | t_statuts.code, libelle, description |
 | libelle_document_requis / libelle_regle | t_documents_requis.libelle / t_regles_specifiques.libelle |
 | chemin_fichier | t_documents.chemin |
-| commentaire_statut | t_historique_statuts.commentaire |
+| commentaire_statut, partie_a_completer | t_historique_statuts.commentaire, partie |
 | date_debut_periode, date_fin_periode, description_periode, condition_proposee | t_periode_sensibles.date_debut, date_fin, description, condition_proposee |
-| contenu_notification, lu_notification | t_notifications.contenu, lu |
+| contenu_notification, etape_formulaire, lu_notification | t_notifications.contenu, etape, lu |
 | type_document_officiel, contenu_document_officiel | t_documents_officiels.type, contenu |
 | partie_concernee, message_signalement, date_signalement, reponse_signalement, date_traitement | t_signalements.partie, message, created_at, reponse, traite_le |
 | titre_document_reference, description_document_reference, nom_fichier_reference, chemin_reference, type_mime, taille_fichier | t_documents_reference.titre, description, nom_fichier, chemin, type_mime, taille |
@@ -198,11 +200,11 @@ Le framework impose quelques noms anglais pour les comptes. Les autres noms repr
 ### Types
 
 - Identifiants : `BIGINT UNSIGNED AUTO_INCREMENT`.
-- Textes courts : `VARCHAR(n)`, la longueur dépendant de l'usage (20 pour la partie d'un signalement, 50 pour un code, 150 pour un nom de site ou de pièce, 255 pour une règle, 500 pour un lien).
+- Textes courts : `VARCHAR(n)`, la longueur dépendant de l'usage (20 pour la partie d'un signalement ou d'un complément et l'étape d'une notification, 50 pour un code, 150 pour un nom de site ou de pièce, 255 pour une règle, 500 pour un lien).
 - Petits entiers positifs : `SMALLINT UNSIGNED` pour la capacité d'accueil, les dimensions et le rang d'une photo.
 - Textes longs : `TEXT`.
 - Dates : `DATE` pour les jours, `TIMESTAMP` pour les instants.
-- Listes fermées : `ENUM` pour le rôle (demandeur, validateur, admin, observateur) et le niveau de restriction ; `VARCHAR` + CHECK pour le type d'un document officiel et la partie d'un signalement.
+- Listes fermées : `ENUM` pour le rôle (demandeur, validateur, admin, observateur) et le niveau de restriction ; `VARCHAR` + CHECK pour le type d'un document officiel, la partie d'un signalement ou d'un complément et l'étape d'une notification.
 - Booléen : `TINYINT(1)`.
 - Documents structurés lus en entier : `JSON`.
 
@@ -219,6 +221,8 @@ Le framework impose quelques noms anglais pour les comptes. Les autres noms repr
 | CHECK `capacite_accueil >= 1` | `t_sites` | RG15 |
 | CHECK `type IN ('autorisation', 'cahier_charges', 'convention')` | `t_documents_officiels` | RG18 |
 | CHECK `partie IN (…)` (huit parties du dossier) | `t_signalements` | RG20 |
+| CHECK `partie IS NULL OR partie IN (…)` (sept parties à compléter) | `t_historique_statuts` | RG24 |
+| CHECK `etape IS NULL OR etape IN ('demandeur', 'projet', 'aire', 'pieces')` | `t_notifications` | RG24 |
 | ENUM | `t_users.role`, `t_periode_sensibles.niveau_restriction` | RG01, RG11 |
 
 Les règles de suppression découlent du sens de chaque lien :
@@ -264,8 +268,8 @@ Même logique. La pièce jointe est reliée par clé étrangère à la pièce re
 | Bonne pratique | Application |
 |---|---|
 | Ne pas sauter d'étape | Les cinq livrables existent et renvoient les uns aux autres (tableau en tête de ce document). |
-| Valider les règles de gestion | RG01–RG22 décrivent le comportement réel de l'application : RG04 tient compte des sites sans validateur, RG09 de la soumission et des comptes supprimés, RG16 à RG21 du retrait d'une demande, de l'arrivée sur le terrain, des documents officiels, des photos, des signalements et de l'observateur. |
+| Valider les règles de gestion | RG01–RG24 décrivent le comportement réel de l'application : RG04 tient compte des sites sans validateur, RG09 de la soumission et des comptes supprimés, RG16 à RG21 du retrait d'une demande, de l'arrivée sur le terrain, des documents officiels, des photos, des signalements et de l'observateur, RG23 et RG24 de la dérogation et du complément ciblé. |
 | Soigner les cardinalités | Elles figurent dans le MCD, et chaque association est rattachée à sa règle. Les huit (0,1) du MCD donnent les huit clés étrangères facultatives du MLD. |
 | Viser la 3NF | Le schéma est en 3NF. Les deux listes qui violaient la 1NF ont été normalisées. |
 | Ne dénormaliser que sciemment | Trois redondances, chacune justifiée et maintenue cohérente (section 6). |
-| Documenter | Le dictionnaire, le MCD (les 18 tables métier, sans croisement), le MLD, le script MPD et le DBML sont à jour avec les migrations du 04/11/2026. |
+| Documenter | Le dictionnaire, le MCD (les 18 tables métier, sans croisement), le MLD, le script MPD et le DBML sont à jour avec les migrations du 16/11/2026. |

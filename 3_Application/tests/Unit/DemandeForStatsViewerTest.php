@@ -36,7 +36,7 @@ class DemandeForStatsViewerTest extends TestCase
         ]);
     }
 
-    public function test_admin_sees_all_demandes_in_stats_scope(): void
+    public function test_l_admin_voit_toutes_les_demandes_dans_les_statistiques(): void
     {
         $siteA = Site::create(['nom' => 'A', 'description' => '', 'polygone_coordonnees' => []]);
         $siteB = Site::create(['nom' => 'B', 'description' => '', 'polygone_coordonnees' => []]);
@@ -48,7 +48,7 @@ class DemandeForStatsViewerTest extends TestCase
         $this->assertSame(2, Demande::query()->forStatsViewer($admin)->count());
     }
 
-    public function test_validateur_sees_only_demandes_on_assigned_sites(): void
+    public function test_le_validateur_ne_voit_que_les_demandes_de_ses_sites(): void
     {
         $siteA = Site::create(['nom' => 'A', 'description' => '', 'polygone_coordonnees' => []]);
         $siteB = Site::create(['nom' => 'B', 'description' => '', 'polygone_coordonnees' => []]);

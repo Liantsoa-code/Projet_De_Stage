@@ -42,6 +42,8 @@ class PlateformeSeeder extends Seeder
             ['code' => 'rejetee', 'libelle' => 'Rejetée', 'description' => 'Demande refusée'],
             ['code' => 'a_completer', 'libelle' => 'À compléter', 'description' => 'Des compléments sont demandés au demandeur'],
             ['code' => 'retiree', 'libelle' => 'Retirée', 'description' => 'Demande annulée par le demandeur'],
+            // AJOUT RAPIDE : nouveau statut (même code que dans DemandeStatutWorkflow::RANK et utils/statut.js)
+            // ['code' => 'en_attente_paiement', 'libelle' => 'En attente de paiement', 'description' => 'Redevance à régler avant la délivrance'],
         ];
 
         foreach ($statuts as $statut) {

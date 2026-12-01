@@ -52,6 +52,11 @@ class HandleInertiaRequests extends Middleware
                 }
                 return [];
             },
+            // AJOUT RAPIDE : donnée partagée par toutes les pages, lue en Vue avec usePage().props.nomDeLaDonnee.
+            // Une fonction (fn () => …) n'est calculée que si la page la demande : à préférer pour une requête SQL.
+            // 'nbDemandesEnAttente' => fn () => $request->user()?->can('is-validateur')
+            //     ? \App\Models\Demande::whereHas('statut', fn ($q) => $q->where('code', 'soumise'))->count()
+            //     : 0,
         ];
     }
 }

@@ -209,6 +209,9 @@ const boutonClasse = computed(() => ({ a_completer: 'btn-warn', rejetee: 'btn-da
                         <div><dt>Objectif(s) principal(aux)</dt><dd>{{ demande.objectifs || '—' }}</dd></div>
                         <!-- Réponse du demandeur à un point à clarifier (complément) -->
                         <div v-if="demande.clarification" class="clarification"><dt>Clarification du demandeur</dt><dd>{{ demande.clarification }}</dd></div>
+                        <!-- AJOUT RAPIDE : nouveau champ montré au validateur
+                        <div><dt>Matériel de prise de vue</dt><dd>{{ demande.materiel || '—' }}</dd></div>
+                        -->
                     </dl>
                 </section>
 

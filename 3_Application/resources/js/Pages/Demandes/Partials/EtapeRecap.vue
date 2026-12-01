@@ -55,6 +55,9 @@ const nbConditions = computed(() => conditionsAnalyse(props.analyse?.contraintes
             <dd class="recap__texte"><em>Résumé du projet :</em> {{ form.description || '—' }}</dd>
             <dd class="recap__texte"><em>Objectifs :</em> {{ form.objectifs || '—' }}</dd>
             <dd v-if="form.clarification" class="recap__texte"><em>Clarification :</em> {{ form.clarification }}</dd>
+            <!-- AJOUT RAPIDE : nouveau champ repris dans le récapitulatif avant l'envoi
+            <dd class="recap__texte"><em>Matériel :</em> {{ form.materiel || '—' }}</dd>
+            -->
         </div>
         <div class="recap__bloc">
             <dt>Aire protégée et période <button type="button" class="recap__edit" @click="$emit('modifier', 'aire')">Modifier</button></dt>

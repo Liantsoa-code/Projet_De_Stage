@@ -49,6 +49,9 @@ const deleteSite = (id) => {
                         <th>Nom de l'aire protégée</th>
                         <th>Description</th>
                         <th>Demandes</th>
+                        <!-- AJOUT RAPIDE : nouvelle colonne (ajouter la cellule <td> plus bas et passer :cols et colspan de 5 à 6)
+                        <th>Capacité</th>
+                        -->
                         <th class="text-right">Actions</th>
                     </tr>
                 </thead>
@@ -59,6 +62,9 @@ const deleteSite = (id) => {
                         <td class="fw-strong">{{ s.nom }}</td>
                         <td class="text-dim text-sm truncate-cell">{{ s.description }}</td>
                         <td class="text-dim text-sm">{{ s.demandes_count }}</td>
+                        <!-- AJOUT RAPIDE : cellule de la nouvelle colonne (colonne de t_sites, ou compteur ajouté par withCount dans SiteController::index)
+                        <td class="text-dim text-sm">{{ s.capacite_accueil ?? '—' }}</td>
+                        -->
                         <td class="text-right">
                             <div style="display:flex;gap:8px;justify-content:flex-end">
                                 <Link :href="route('admin.sites.edit', s.id)" class="btn-sm-edit">Modifier</Link>

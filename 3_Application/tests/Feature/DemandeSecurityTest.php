@@ -76,7 +76,7 @@ class DemandeSecurityTest extends TestCase
 
     // ── Pièces jointes ──
 
-    public function test_validateur_of_another_site_cannot_download_document(): void
+    public function test_un_validateur_d_un_autre_site_ne_peut_pas_telecharger_la_piece(): void
     {
         $demande = $this->makeDemande(User::factory()->create(['role' => 'demandeur']));
         $document = $this->storeDocument($demande);
@@ -86,7 +86,7 @@ class DemandeSecurityTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_validateur_of_the_site_and_owner_can_download_document(): void
+    public function test_le_validateur_du_site_et_le_proprietaire_peuvent_telecharger_la_piece(): void
     {
         $demandeur = User::factory()->create(['role' => 'demandeur']);
         $demande = $this->makeDemande($demandeur);
@@ -101,7 +101,7 @@ class DemandeSecurityTest extends TestCase
             ->assertOk();
     }
 
-    public function test_other_demandeur_cannot_download_document(): void
+    public function test_un_autre_demandeur_ne_peut_pas_telecharger_la_piece(): void
     {
         $demande = $this->makeDemande(User::factory()->create(['role' => 'demandeur']));
         $document = $this->storeDocument($demande);
@@ -111,7 +111,7 @@ class DemandeSecurityTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_all_documents_download_as_one_zip(): void
+    public function test_toutes_les_pieces_se_telechargent_en_un_seul_zip(): void
     {
         $demandeur = User::factory()->create(['role' => 'demandeur']);
         $demande = $this->makeDemande($demandeur);
@@ -136,7 +136,7 @@ class DemandeSecurityTest extends TestCase
         $zip->close();
     }
 
-    public function test_zip_follows_document_access_rules(): void
+    public function test_le_zip_suit_les_regles_d_acces_aux_pieces(): void
     {
         $demande = $this->makeDemande(User::factory()->create(['role' => 'demandeur']));
         $this->storeDocument($demande);
@@ -148,7 +148,7 @@ class DemandeSecurityTest extends TestCase
 
     // ── PDF officiels ──
 
-    public function test_cahier_des_charges_requires_validated_demande(): void
+    public function test_le_cahier_des_charges_exige_une_demande_validee(): void
     {
         $demandeur = User::factory()->create(['role' => 'demandeur']);
         $demande = $this->makeDemande($demandeur, 'en_analyse');
@@ -158,7 +158,7 @@ class DemandeSecurityTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_validateur_of_another_site_cannot_generate_pdf(): void
+    public function test_un_validateur_d_un_autre_site_ne_peut_pas_generer_le_pdf(): void
     {
         $demande = $this->makeDemande(User::factory()->create(['role' => 'demandeur']), 'validee');
 
@@ -167,7 +167,7 @@ class DemandeSecurityTest extends TestCase
             ->assertForbidden();
     }
 
-    public function test_owner_can_generate_pdf_of_validated_demande(): void
+    public function test_le_proprietaire_peut_generer_le_pdf_d_une_demande_validee(): void
     {
         $demandeur = User::factory()->create(['role' => 'demandeur']);
         $demande = $this->makeDemande($demandeur, 'validee');
@@ -193,7 +193,7 @@ class DemandeSecurityTest extends TestCase
         ], $overrides);
     }
 
-    public function test_submission_rejects_past_start_date(): void
+    public function test_la_soumission_refuse_une_date_de_debut_passee(): void
     {
         Storage::fake();
 
@@ -206,7 +206,7 @@ class DemandeSecurityTest extends TestCase
         $this->assertSame(0, Demande::count());
     }
 
-    public function test_submission_rejects_disallowed_file_type(): void
+    public function test_la_soumission_refuse_un_type_de_fichier_non_autorise(): void
     {
         Storage::fake();
 
@@ -219,7 +219,7 @@ class DemandeSecurityTest extends TestCase
         $this->assertSame(0, Demande::count());
     }
 
-    public function test_submission_accepts_pdf_document(): void
+    public function test_la_soumission_accepte_une_piece_pdf(): void
     {
         Storage::fake();
 
@@ -236,7 +236,7 @@ class DemandeSecurityTest extends TestCase
 
     // ── Fiche demande : réservée au demandeur ──
 
-    public function test_demande_detail_is_restricted_to_its_owner(): void
+    public function test_le_detail_d_une_demande_est_reserve_a_son_proprietaire(): void
     {
         $demandeur = User::factory()->create(['role' => 'demandeur']);
         $demande = $this->makeDemande($demandeur);
@@ -249,7 +249,7 @@ class DemandeSecurityTest extends TestCase
 
     // ── Suppressions admin ──
 
-    public function test_site_with_demandes_cannot_be_deleted(): void
+    public function test_un_site_avec_des_demandes_ne_peut_pas_etre_supprime(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $demande = $this->makeDemande(User::factory()->create(['role' => 'demandeur']));
@@ -263,7 +263,7 @@ class DemandeSecurityTest extends TestCase
         $this->assertModelExists($demande);
     }
 
-    public function test_site_without_demandes_can_be_deleted(): void
+    public function test_un_site_sans_demande_peut_etre_supprime(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
@@ -274,7 +274,7 @@ class DemandeSecurityTest extends TestCase
         $this->assertModelMissing($this->autreSite);
     }
 
-    public function test_type_with_demandes_cannot_be_deleted(): void
+    public function test_un_type_avec_des_demandes_ne_peut_pas_etre_supprime(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $demande = $this->makeDemande(User::factory()->create(['role' => 'demandeur']));

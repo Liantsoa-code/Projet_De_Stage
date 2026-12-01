@@ -16,6 +16,8 @@ class Demande extends Model
         'user_id', 'site_id', 'type_demande_id', 'titre', 'type_precision',
         'description', 'objectifs', 'clarification', 'date_arrivee', 'date_debut', 'date_fin', 'equipe_nombre',
         'statut_id', 'date_soumission', 'resultats_analyse', 'derogation_motif',
+        // AJOUT RAPIDE : nouvelle colonne de t_demandes, à déclarer ici pour Demande::create() / ->update()
+        // 'materiel',
     ];
 
     /**
@@ -42,6 +44,8 @@ class Demande extends Model
         'date_fin' => 'date:Y-m-d',
         'date_soumission' => 'datetime',
         'resultats_analyse' => 'array',
+        // AJOUT RAPIDE : conversion d'une nouvelle colonne ('boolean', 'integer', 'array' pour du JSON, 'date:Y-m-d')
+        // 'drone_utilise' => 'boolean',
     ];
 
     /**
@@ -85,6 +89,8 @@ class Demande extends Model
     public function historiqueStatuts() { return $this->hasMany(HistoriqueStatut::class); }
     public function documentsOfficiels() { return $this->hasMany(DocumentOfficiel::class); }
     public function signalements() { return $this->hasMany(Signalement::class); }
+    // AJOUT RAPIDE : nouvelle relation (table t_commentaires avec une colonne demande_id), chargée par ->load('commentaires')
+    // public function commentaires() { return $this->hasMany(Commentaire::class); }
 
     /**
      * Demande de complément en cours (dernier passage « à compléter »), tant que le dossier n'est pas renvoyé.
@@ -149,4 +155,10 @@ class Demande extends Model
 
         return $query->whereIn('t_demandes.site_id', $siteIds);
     }
+
+    // AJOUT RAPIDE : nouveau filtre réutilisable, appelé par Demande::query()->avecStatut('soumise')->get()
+    // public function scopeAvecStatut(Builder $query, string $code): Builder
+    // {
+    //     return $query->whereHas('statut', fn ($q) => $q->where('code', $code));
+    // }
 }

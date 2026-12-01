@@ -34,7 +34,7 @@ const rapportUrl = computed(() => {
             <div class="ph-row">
                 <div>
                     <div class="page-title">Tableau de bord</div>
-                    <div v-if="role === 'admin'" class="page-sub">Pilotage de toutes les aires protégées · {{ page.props.total_users }} comptes</div>
+                    <div v-if="role === 'admin'" class="page-sub">Pilotage de toutes les aires protégées - {{ page.props.total_users }} comptes</div>
                     <div v-else-if="role === 'validateur'" class="page-sub">Vos aires protégées : {{ nomsSites || 'aucune aire protégée assignée' }}</div>
                     <div v-else-if="role === 'observateur'" class="page-sub">Suivi de toutes les aires protégées, en lecture seule</div>
                     <div v-else class="page-sub">

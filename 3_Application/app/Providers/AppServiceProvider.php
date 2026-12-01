@@ -64,6 +64,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('is-demandeur', function (User $user) {
             return $user->role === 'demandeur';
         });
+        // AJOUT RAPIDE : nouvelle gate (droit d'accès). Décommenter et adapter, puis l'utiliser dans une route
+        // (->middleware('can:is-observateur')), un contrôleur (Gate::authorize('is-observateur')) ou un test.
+        // Pour un nouveau rôle, l'ajouter aussi à ROLE_LABELS (AuthenticatedLayout.vue) et aux rôles de Admin\UserController.
         // Gate::define('is-observateur', function (User $user){
         //     return $user->role === 'observateur';
         // });

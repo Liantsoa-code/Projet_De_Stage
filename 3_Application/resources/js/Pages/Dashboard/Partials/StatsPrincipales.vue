@@ -38,6 +38,14 @@ const part = (n) => (total.value ? `${(n / total.value) * 100}%` : '0%');
                     <template v-else>aucune décision pour le moment</template>
                 </span>
             </Link>
+            <!-- AJOUT RAPIDE : nouvelle carte (indicateur calculé dans App\Support\StatsInstruction::principales)
+            <div class="carte carte--attente">
+                <span class="carte__icone"><Icon name="warning" /></span>
+                <CompteurAnime class="carte__n" :valeur="p.derogations ?? 0" />
+                <span class="carte__l">Dérogations</span>
+                <span class="carte__s">demandées {{ libellePeriode }}</span>
+            </div>
+            -->
         </div>
 
         <div v-if="total" class="repartition">

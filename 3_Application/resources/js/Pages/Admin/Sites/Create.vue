@@ -6,6 +6,7 @@ import InputError from '@/Components/InputError.vue';
 import MapComponent from '@/Components/MapComponent.vue';
 import ReglesAnalyseSite from './Partials/ReglesAnalyseSite.vue';
 
+// AJOUT RAPIDE : nouveau champ de la fiche, l'ajouter dans cet objet (ex. superficie_ha: '') et dans le formulaire plus bas
 const form = useForm({ nom: '', description: '', capacite_accueil: '', lien_photos: '', conditions: [], polygone_coordonnees: [] });
 const submit = () => form.post(route('admin.sites.store'));
 
@@ -79,6 +80,13 @@ const handleFileUpload = (event) => {
                         <p class="gf-hint">Facultatif. Proposé dans la galerie « Voir les photos » pour voir toutes les photos en pleine qualité. Les photos de la galerie s'ajoutent une fois l'aire protégée enregistrée.</p>
                         <InputError class="gf-error" :message="form.errors.lien_photos" />
                     </div>
+                    <!-- AJOUT RAPIDE : nouveau champ (validé dans Admin\SiteController::valider, colonne dans Site::$fillable)
+                    <div>
+                        <label class="gf-label" for="superficie_ha">Superficie (ha)</label>
+                        <input id="superficie_ha" type="number" min="1" class="gf-input" v-model="form.superficie_ha" />
+                        <InputError class="gf-error" :message="form.errors.superficie_ha" />
+                    </div>
+                    -->
                     <ReglesAnalyseSite :form="form" />
                     <div>
                         <div style="display:flex; justify-content: space-between; align-items:flex-end; margin-bottom: 8px;">

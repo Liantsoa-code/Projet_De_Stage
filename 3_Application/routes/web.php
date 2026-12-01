@@ -70,6 +70,8 @@ Route::middleware(['auth', 'verified', 'can:is-admin'])->prefix('admin')->name('
     Route::resource('periode-sensibles', PeriodeSensibleController::class)->except(['show']);
     Route::resource('type-demandes', TypeDemandeController::class)->except(['show']);
     Route::resource('users', UserController::class)->only(['index', 'edit', 'update']);
+    // AJOUT RAPIDE : nouvelle page d'administration (CRUD complet, noms admin.equipements.index, .create, .store…)
+    // Route::resource('equipements', \App\Http\Controllers\Admin\EquipementController::class)->except(['show']);
 });
 
 // Instruction : lecture ouverte aux observateurs (can:peut-suivre), décisions réservées aux validateurs et admins
@@ -112,3 +114,12 @@ Route::middleware(['auth', 'verified', 'can:is-admin'])->prefix('references/mode
     Route::put('{modele}', [ModeleReferenceController::class, 'update'])->name('update');
     Route::delete('{modele}', [ModeleReferenceController::class, 'destroy'])->name('destroy');
 });
+
+// AJOUT RAPIDE : nouvelle page ou nouvelle action (décommenter et adapter).
+// - Choisir le groupe selon qui y a droit : 'can:is-admin', 'can:is-validateur', 'can:peut-suivre' (gates d'AppServiceProvider).
+// - Page affichée : Inertia::render('Dossier/NomDeLaPage') dans le contrôleur, fichier resources/js/Pages/Dossier/NomDeLaPage.vue.
+// - Lien dans le menu : navGroups de resources/js/Layouts/AuthenticatedLayout.vue.
+// Route::middleware(['auth', 'verified', 'can:peut-suivre'])->group(function () {
+//     Route::get('/statistiques', [\App\Http\Controllers\StatistiqueController::class, 'index'])->name('statistiques.index');
+//     Route::post('/demandes/{demande}/archiver', [DemandeController::class, 'archiver'])->name('demandes.archiver');
+// });

@@ -19,7 +19,7 @@ class DemandeStatutWorkflowTest extends TestCase
         );
     }
 
-    public function test_terminal_statuts_cannot_transition(): void
+    public function test_les_statuts_terminaux_ne_peuvent_plus_changer(): void
     {
         $rejetee = $this->statut('rejetee', 'Rejetée');
         $soumise = $this->statut('soumise', 'Soumise');
@@ -28,7 +28,7 @@ class DemandeStatutWorkflowTest extends TestCase
         $this->assertFalse(DemandeStatutWorkflow::canTransition($rejetee, $soumise));
     }
 
-    public function test_cannot_downgrade_or_keep_same_statut(): void
+    public function test_impossible_de_regresser_ou_de_garder_le_meme_statut(): void
     {
         $soumise = $this->statut('soumise', 'Soumise');
         $enAnalyse = $this->statut('en_analyse', 'En analyse');
@@ -37,7 +37,7 @@ class DemandeStatutWorkflowTest extends TestCase
         $this->assertFalse(DemandeStatutWorkflow::canTransition($enAnalyse, $enAnalyse));
     }
 
-    public function test_can_advance_statut(): void
+    public function test_le_statut_peut_avancer(): void
     {
         $soumise = $this->statut('soumise', 'Soumise');
         $enAnalyse = $this->statut('en_analyse', 'En analyse');
@@ -47,7 +47,7 @@ class DemandeStatutWorkflowTest extends TestCase
         $this->assertTrue(DemandeStatutWorkflow::canTransition($soumise, $validee));
         $this->assertTrue(DemandeStatutWorkflow::canTransition($enAnalyse, $validee));
     }
-    public function test_validateur_can_request_complement_from_soumise_or_en_analyse(): void
+    public function test_le_validateur_peut_demander_un_complement_depuis_soumise_ou_en_analyse(): void
     {
         $soumise = $this->statut('soumise', 'Soumise');
         $enAnalyse = $this->statut('en_analyse', 'En analyse');
@@ -62,7 +62,7 @@ class DemandeStatutWorkflowTest extends TestCase
         $this->assertFalse(DemandeStatutWorkflow::canTransition($aCompleter, $enAnalyse));
     }
 
-    public function test_no_decision_on_brouillon(): void
+    public function test_aucune_decision_sur_un_brouillon(): void
     {
         $brouillon = $this->statut('brouillon', 'Brouillon');
         $soumise = $this->statut('soumise', 'Soumise');

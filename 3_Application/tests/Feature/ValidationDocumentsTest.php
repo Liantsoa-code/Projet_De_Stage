@@ -90,7 +90,7 @@ class ValidationDocumentsTest extends TestCase
         ];
     }
 
-    public function test_generate_prepares_the_three_documents_without_changing_status(): void
+    public function test_la_generation_prepare_les_trois_documents_sans_changer_le_statut(): void
     {
         $demande = $this->makeDemande();
 
@@ -110,7 +110,7 @@ class ValidationDocumentsTest extends TestCase
                 ->where('documentsGeneres.genere_par', 'Hery Rakoto'));
     }
 
-    public function test_validation_requires_generated_documents(): void
+    public function test_la_validation_exige_des_documents_generes(): void
     {
         $demande = $this->makeDemande();
 
@@ -119,7 +119,7 @@ class ValidationDocumentsTest extends TestCase
         $this->assertSame('en_analyse', $demande->fresh()->statut->code);
     }
 
-    public function test_validation_requires_the_validator_to_retype_their_name(): void
+    public function test_la_validation_exige_que_le_validateur_ressaisisse_son_nom(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));
@@ -133,7 +133,7 @@ class ValidationDocumentsTest extends TestCase
         $this->assertSame('validee', $demande->fresh()->statut->code);
     }
 
-    public function test_edited_texts_are_used_in_the_official_pdf(): void
+    public function test_les_textes_modifies_sont_repris_dans_le_pdf_officiel(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));
@@ -156,7 +156,7 @@ class ValidationDocumentsTest extends TestCase
         $this->actingAs($this->demandeur)->get(route('demandes.pdf.autorisation', $demande))->assertOk();
     }
 
-    public function test_official_documents_can_be_downloaded_in_word(): void
+    public function test_les_documents_officiels_peuvent_etre_telecharges_en_word(): void
     {
         $demande = $this->makeDemande();
         $demande->update(['titre' => 'Lémuriens & <makis>']);
@@ -191,7 +191,7 @@ class ValidationDocumentsTest extends TestCase
         $this->assertStringContainsString('Aucun prélèvement', $this->texteWord($cahier));
     }
 
-    public function test_convention_uses_the_dossier_and_computes_the_fee_over_activity_days(): void
+    public function test_la_convention_reprend_le_dossier_et_calcule_la_redevance_sur_les_jours_d_activite(): void
     {
         $demande = $this->makeDemande();
         $demande->update(['titre' => 'Les lémuriens de nuit', 'date_arrivee' => now()->addDays(9)->toDateString()]);
@@ -232,7 +232,7 @@ class ValidationDocumentsTest extends TestCase
         $this->assertStringContainsString('12 000 000 Ariary', $this->texteWord($word));
     }
 
-    public function test_convention_fee_must_be_a_whole_amount_and_zero_means_no_fee(): void
+    public function test_la_redevance_doit_etre_un_montant_entier_et_zero_signifie_sans_redevance(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));
@@ -251,7 +251,7 @@ class ValidationDocumentsTest extends TestCase
         $this->assertStringContainsString('ne donne lieu à aucune redevance', $html);
     }
 
-    public function test_a_dossier_generated_before_the_convention_only_receives_it(): void
+    public function test_un_dossier_genere_avant_la_convention_ne_recoit_que_celle_ci(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));
@@ -266,7 +266,7 @@ class ValidationDocumentsTest extends TestCase
         $this->assertSame('Texte relu', DocumentsOfficiels::contenu($demande, 'autorisation')['objet']);
     }
 
-    public function test_the_demandeur_only_gets_documents_in_pdf(): void
+    public function test_le_demandeur_ne_recoit_les_documents_qu_en_pdf(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));
@@ -289,7 +289,7 @@ class ValidationDocumentsTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->where('peutTelechargerWord', false));
     }
 
-    public function test_an_unknown_format_is_refused(): void
+    public function test_un_format_inconnu_est_refuse(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));
@@ -302,7 +302,7 @@ class ValidationDocumentsTest extends TestCase
             ->assertHeader('Content-Type', 'application/pdf');
     }
 
-    public function test_documents_cannot_be_edited_once_the_demande_is_validated(): void
+    public function test_les_documents_ne_sont_plus_modifiables_une_fois_la_demande_validee(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));
@@ -318,7 +318,7 @@ class ValidationDocumentsTest extends TestCase
         $this->assertSame('Inventaire des lémuriens', DocumentsOfficiels::contenu($demande, 'autorisation')['objet']);
     }
 
-    public function test_required_texts_cannot_be_emptied(): void
+    public function test_les_textes_obligatoires_ne_peuvent_pas_etre_vides(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));
@@ -331,7 +331,7 @@ class ValidationDocumentsTest extends TestCase
             ->assertSessionHasErrors('autorisation.signataire');
     }
 
-    public function test_draft_preview_is_reserved_to_deciders(): void
+    public function test_l_apercu_du_brouillon_est_reserve_aux_decideurs(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));
@@ -351,7 +351,7 @@ class ValidationDocumentsTest extends TestCase
             ->assertDownload("projet_convention_de_collaboration_{$demande->id}.docx");
     }
 
-    public function test_other_validators_and_the_author_cannot_generate(): void
+    public function test_les_autres_validateurs_et_l_auteur_ne_peuvent_pas_generer(): void
     {
         $demande = $this->makeDemande();
         $autre = User::factory()->create(['role' => 'validateur']);
@@ -360,7 +360,7 @@ class ValidationDocumentsTest extends TestCase
         $this->assertSame(0, DocumentOfficiel::count());
     }
 
-    public function test_complement_request_discards_generated_documents(): void
+    public function test_une_demande_de_complement_ecarte_les_documents_generes(): void
     {
         $demande = $this->makeDemande();
         $this->actingAs($this->validateur)->post(route('validateur.demandes.documents.generer', $demande));

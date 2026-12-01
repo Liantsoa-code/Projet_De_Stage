@@ -13,6 +13,8 @@ const form = useForm({
     description: props.site.description || '',
     capacite_accueil: props.site.capacite_accueil ?? '',
     lien_photos: props.site.lien_photos ?? '',
+    // AJOUT RAPIDE : nouveau champ pré-rempli avec la valeur enregistrée
+    // superficie_ha: props.site.superficie_ha ?? '',
     conditions: (props.site.conditions ?? []).map(({ id, libelle }) => ({ id, libelle })),
     polygone_coordonnees: props.site.polygone_coordonnees || [],
 });
@@ -88,6 +90,13 @@ const handleFileUpload = (event) => {
                         <p class="gf-hint">Facultatif. Proposé dans la galerie « Voir les photos » pour voir toutes les photos en pleine qualité.</p>
                         <InputError class="gf-error" :message="form.errors.lien_photos" />
                     </div>
+                    <!-- AJOUT RAPIDE : même champ que dans Sites/Create.vue
+                    <div>
+                        <label class="gf-label" for="superficie_ha">Superficie (ha)</label>
+                        <input id="superficie_ha" type="number" min="1" class="gf-input" v-model="form.superficie_ha" />
+                        <InputError class="gf-error" :message="form.errors.superficie_ha" />
+                    </div>
+                    -->
                     <ReglesAnalyseSite :form="form" />
                     <div>
                         <div style="display:flex; justify-content: space-between; align-items:flex-end; margin-bottom: 8px;">
