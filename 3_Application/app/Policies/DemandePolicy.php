@@ -205,6 +205,15 @@ class DemandePolicy
             : Response::deny('Le demandeur reçoit les documents en PDF uniquement.');
     }
 
+    // AJOUT RAPIDE : nouvelle règle d'accès, vérifiée par Gate::authorize('archiver', $demande) dans un contrôleur
+    // ou par Gate::allows('archiver', $demande) pour afficher un bouton (prop canArchiver envoyée à la page).
+    // public function archiver(User $user, Demande $demande): Response
+    // {
+    //     return $this->estAuteur($user, $demande) && DemandeStatutWorkflow::isTerminal($demande->statut)
+    //         ? Response::allow()
+    //         : Response::deny('Seule une demande clôturée peut être archivée.');
+    // }
+
     private function estAuteur(User $user, Demande $demande): bool
     {
         return (int) $demande->user_id === (int) $user->id;

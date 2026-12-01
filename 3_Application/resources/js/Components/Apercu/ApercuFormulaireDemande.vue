@@ -60,6 +60,11 @@ const reference = computed(() => props.demande.reference ?? 'attribuée à l\'en
         <p class="titre"><strong>Objectif(s) principal(aux) du projet :</strong></p>
         <div class="texte">{{ demande.objectifs }}</div>
 
+        <!-- AJOUT RAPIDE : nouveau champ dans l'aperçu du formulaire (le reporter aussi dans pdf/formulaire_demande.blade.php)
+        <p class="titre"><strong>Matériel de prise de vue :</strong></p>
+        <div class="texte">{{ demande.materiel }}</div>
+        -->
+
         <p class="titre"><strong>Aire(s) Protégée(s) concernée(s) :</strong></p>
         <table class="cases">
             <tr v-for="(ligne, i) in lignesSites" :key="i">

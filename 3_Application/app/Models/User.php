@@ -55,4 +55,11 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->hasMany(Notification::class);
     }
+
+    // AJOUT RAPIDE : nouvelle colonne de t_users, à ajouter dans #[Fillable([...])] au-dessus de la classe.
+    // Nouveau test de rôle, utilisable partout avec $user->estObservateur() :
+    // public function estObservateur(): bool
+    // {
+    //     return $this->role === 'observateur';
+    // }
 }

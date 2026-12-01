@@ -117,6 +117,9 @@ abstract class StatsInstruction
             'retirees' => $nb('retiree'),
             // Sur les seuls dossiers décidés : les dossiers en attente ne font pas baisser le taux.
             'taux_validation' => $decidees > 0 ? (int) round($nb('validee') / $decidees * 100) : null,
+            // AJOUT RAPIDE : nouvel indicateur des cartes du tableau de bord, lu par p.nom_indicateur
+            // dans Dashboard/Partials/StatsPrincipales.vue. $nb('code', ...) additionne les demandes de ces statuts.
+            // 'derogations' => (clone $this->recues)->whereNotNull('t_demandes.derogation_motif')->count(),
         ];
     }
 

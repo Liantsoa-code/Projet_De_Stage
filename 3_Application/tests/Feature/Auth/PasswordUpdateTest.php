@@ -11,7 +11,7 @@ class PasswordUpdateTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_password_can_be_updated(): void
+    public function test_le_mot_de_passe_peut_etre_modifie(): void
     {
         $user = User::factory()->create();
 
@@ -31,7 +31,7 @@ class PasswordUpdateTest extends TestCase
         $this->assertTrue(Hash::check('nouveau-Baobab-2026', $user->refresh()->password));
     }
 
-    public function test_correct_password_must_be_provided_to_update_password(): void
+    public function test_le_bon_mot_de_passe_est_exige_pour_modifier_le_mot_de_passe(): void
     {
         $user = User::factory()->create();
 

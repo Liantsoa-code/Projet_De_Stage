@@ -57,7 +57,7 @@ class IntegriteComptesEtDecisionsTest extends TestCase
 
     // ── Suppression de compte ──
 
-    public function test_validateur_with_past_decisions_can_delete_account_and_history_is_kept(): void
+    public function test_un_validateur_ayant_deja_decide_peut_supprimer_son_compte_et_l_historique_est_conserve(): void
     {
         $validateur = $this->validateurDuSite();
         $demande = $this->makeDemande(User::factory()->create());
@@ -80,7 +80,7 @@ class IntegriteComptesEtDecisionsTest extends TestCase
         $this->assertSame('Dossier complet.', $historique->commentaire);
     }
 
-    public function test_account_deletion_removes_files_of_its_demandes(): void
+    public function test_la_suppression_du_compte_efface_les_fichiers_de_ses_demandes(): void
     {
         Storage::fake();
         $demandeur = User::factory()->create();
@@ -95,7 +95,7 @@ class IntegriteComptesEtDecisionsTest extends TestCase
         Storage::assertMissing("demandes/{$demande->id}");
     }
 
-    public function test_last_admin_cannot_delete_account(): void
+    public function test_le_dernier_admin_ne_peut_pas_supprimer_son_compte(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
@@ -118,7 +118,7 @@ class IntegriteComptesEtDecisionsTest extends TestCase
 
     // ── Décisions ──
 
-    public function test_second_decision_on_a_demande_closed_meanwhile_is_refused(): void
+    public function test_une_seconde_decision_sur_une_demande_cloturee_entre_temps_est_refusee(): void
     {
         $demande = $this->makeDemande(User::factory()->create());
         $premier = $this->validateurDuSite();
@@ -143,7 +143,7 @@ class IntegriteComptesEtDecisionsTest extends TestCase
 
     // ── Rôles ──
 
-    public function test_admin_cannot_remove_own_admin_role(): void
+    public function test_l_admin_ne_peut_pas_retirer_son_propre_role_admin(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
 
@@ -155,7 +155,7 @@ class IntegriteComptesEtDecisionsTest extends TestCase
         $this->assertCount(0, $admin->sites);
     }
 
-    public function test_admin_can_change_role_of_another_user(): void
+    public function test_l_admin_peut_changer_le_role_d_un_autre_utilisateur(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $user = User::factory()->create();
@@ -168,7 +168,7 @@ class IntegriteComptesEtDecisionsTest extends TestCase
         $this->assertEquals([$this->site->id], $user->sites()->pluck('t_sites.id')->all());
     }
 
-    public function test_user_update_rejects_unknown_site(): void
+    public function test_la_modification_d_un_utilisateur_refuse_un_site_inconnu(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $user = User::factory()->create();

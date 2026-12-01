@@ -107,3 +107,13 @@ Artisan::command('plateforme:admin {email? : Adresse e-mail du compte}', functio
 
     return 0;
 })->purpose('Crée l\'administrateur de la plateforme, ou nomme administrateur un compte existant');
+
+// AJOUT RAPIDE : nouvelle commande, lancée par « php artisan demandes:a-completer » (liste : php artisan list)
+// Artisan::command('demandes:a-completer', function () {
+//     $nb = \App\Models\Demande::whereHas('statut', fn ($q) => $q->where('code', 'a_completer'))->count();
+//     $this->info("{$nb} dossier(s) en attente d'un complément du demandeur.");
+//
+//     return 0;
+// })->purpose('Compte les dossiers en attente de complément');
+// Lancement automatique chaque jour à 8 h (tâches planifiées lancées par php artisan schedule:work) :
+// \Illuminate\Support\Facades\Schedule::command('demandes:a-completer')->dailyAt('08:00');

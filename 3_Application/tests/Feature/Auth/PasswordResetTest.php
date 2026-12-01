@@ -12,14 +12,14 @@ class PasswordResetTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_reset_password_link_screen_can_be_rendered(): void
+    public function test_l_ecran_de_demande_de_lien_de_reinitialisation_s_affiche(): void
     {
         $response = $this->get('/forgot-password');
 
         $response->assertStatus(200);
     }
 
-    public function test_reset_password_link_can_be_requested(): void
+    public function test_le_lien_de_reinitialisation_du_mot_de_passe_peut_etre_demande(): void
     {
         Notification::fake();
 
@@ -30,7 +30,7 @@ class PasswordResetTest extends TestCase
         Notification::assertSentTo($user, ResetPassword::class);
     }
 
-    public function test_reset_password_screen_can_be_rendered(): void
+    public function test_l_ecran_de_reinitialisation_du_mot_de_passe_s_affiche(): void
     {
         Notification::fake();
 
@@ -47,7 +47,7 @@ class PasswordResetTest extends TestCase
         });
     }
 
-    public function test_password_can_be_reset_with_valid_token(): void
+    public function test_le_mot_de_passe_peut_etre_reinitialise_avec_un_jeton_valide(): void
     {
         Notification::fake();
 

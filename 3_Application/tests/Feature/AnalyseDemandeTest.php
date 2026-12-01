@@ -87,7 +87,7 @@ class AnalyseDemandeTest extends TestCase
 
     // ── Verdict ──
 
-    public function test_stay_without_constraint_is_compatible(): void
+    public function test_un_sejour_sans_contrainte_est_compatible(): void
     {
         $analyse = $this->analyser();
 
@@ -96,7 +96,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertSame([], $analyse['contraintes']);
     }
 
-    public function test_verdict_reads_analyses_recorded_before_the_engine(): void
+    public function test_le_verdict_lit_les_analyses_enregistrees_avant_le_moteur(): void
     {
         $this->assertSame('conditions', AnalyseDemande::verdict([['type' => 'avertissement', 'message' => 'Chevauchement']]));
         $this->assertSame('compatible', AnalyseDemande::verdict(null));
@@ -105,7 +105,7 @@ class AnalyseDemandeTest extends TestCase
 
     // ── Règles 1 et 2 : périodes sensibles ──
 
-    public function test_warning_period_proposes_its_condition_on_the_shared_days(): void
+    public function test_une_periode_d_attention_propose_sa_condition_sur_les_jours_communs(): void
     {
         $this->periode(21, 40, condition: 'Aucune approche à moins de 30 m');
 
@@ -118,7 +118,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertSame('Aucune approche à moins de 30 m', $contrainte['condition']);
     }
 
-    public function test_warning_period_without_condition_gets_a_general_one(): void
+    public function test_une_periode_d_attention_sans_condition_en_recoit_une_generale(): void
     {
         $this->periode(15, 40);
 
@@ -128,7 +128,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertStringContainsString(now()->addDays(20)->format('d/m/Y'), $condition);
     }
 
-    public function test_blocking_period_calls_for_a_derogation_and_gives_a_conflict(): void
+    public function test_une_periode_bloquante_exige_une_derogation_et_donne_un_conflit(): void
     {
         $this->periode(10, 25, 'bloquant');
 
@@ -141,7 +141,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertStringStartsWith('Accès accordé par dérogation', $analyse['contraintes'][0]['condition']);
     }
 
-    public function test_period_starting_soon_after_departure_forbids_extension(): void
+    public function test_une_periode_commencant_peu_apres_le_depart_interdit_la_prolongation(): void
     {
         $this->periode(25, 40);
 
@@ -155,7 +155,7 @@ class AnalyseDemandeTest extends TestCase
 
     // ── Règles 3 et 4 : capacité et fréquentation ──
 
-    public function test_team_larger_than_capacity_takes_turns(): void
+    public function test_une_equipe_depassant_la_capacite_se_relaie(): void
     {
         $this->site->update(['capacite_accueil' => 4]);
 
@@ -166,7 +166,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertStringContainsString('Pas plus de 4', $analyse['contraintes'][0]['condition']);
     }
 
-    public function test_attendance_is_measured_on_the_busiest_day(): void
+    public function test_la_frequentation_est_mesuree_sur_le_jour_le_plus_charge(): void
     {
         $this->site->update(['capacite_accueil' => 8]);
         $this->demande('validee', ['date_debut' => now()->addDays(18)->toDateString(), 'date_fin' => now()->addDays(20)->toDateString(), 'equipe_nombre' => 3]);
@@ -183,7 +183,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertStringContainsString('pas plus de 3 membres', $contrainte['condition']);
     }
 
-    public function test_full_protected_area_is_a_conflict_left_to_the_validator(): void
+    public function test_une_aire_protegee_complete_est_un_conflit_laisse_au_validateur(): void
     {
         $this->site->update(['capacite_accueil' => 6]);
         $this->demande('validee', ['equipe_nombre' => 6]);
@@ -194,7 +194,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertFalse($analyse['bloquant']);
     }
 
-    public function test_attendance_without_capacity_is_only_information(): void
+    public function test_la_frequentation_sans_capacite_n_est_qu_une_information(): void
     {
         $this->demande('validee', ['equipe_nombre' => 30]);
 
@@ -206,7 +206,7 @@ class AnalyseDemandeTest extends TestCase
 
     // ── Règles 5 et 6 : équipe nombreuse et séjour long ──
 
-    public function test_large_team_and_long_stay_bring_their_conditions(): void
+    public function test_une_grande_equipe_et_un_long_sejour_apportent_leurs_conditions(): void
     {
         $this->assertSame([], $this->regles($this->analyser(duree: AnalyseDemande::DUREE_LONGUE, equipe: AnalyseDemande::EFFECTIF_ACCOMPAGNATEUR - 1)));
 
@@ -218,7 +218,7 @@ class AnalyseDemandeTest extends TestCase
 
     // ── Règle 7 : arrivée proche ──
 
-    public function test_arrival_before_the_usual_decision_time_is_reported(): void
+    public function test_une_arrivee_avant_le_delai_habituel_de_decision_est_signalee(): void
     {
         $decidee = $this->demande('validee', ['date_soumission' => now()->subDays(20)]);
         HistoriqueStatut::create([
@@ -236,7 +236,7 @@ class AnalyseDemandeTest extends TestCase
 
     // ── Règles 8 et 9 : autre demande et règles du site ──
 
-    public function test_other_request_of_the_same_applicant_is_reported_except_itself(): void
+    public function test_une_autre_demande_du_meme_demandeur_est_signalee_sauf_elle_meme(): void
     {
         $autre = $this->demande('soumise', ['user_id' => $this->demandeur->id]);
         $this->demande('rejetee', ['user_id' => $this->demandeur->id]);
@@ -248,7 +248,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertSame([], $this->regles($this->analyser(demandeId: $autre->id)));
     }
 
-    public function test_permanent_rules_of_the_site_are_proposed_without_changing_the_verdict(): void
+    public function test_les_regles_permanentes_du_site_sont_proposees_sans_changer_le_verdict(): void
     {
         $this->site->conditions()->create(['libelle' => 'Guide local obligatoire']);
 
@@ -258,7 +258,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertSame(['Guide local obligatoire'], AnalyseDemande::conditions($analyse['contraintes']));
     }
 
-    public function test_constraints_are_sorted_from_the_most_serious(): void
+    public function test_les_contraintes_sont_triees_de_la_plus_grave_a_la_moins_grave(): void
     {
         $this->site->conditions()->create(['libelle' => 'Guide local obligatoire']);
         $this->site->update(['capacite_accueil' => 3]);
@@ -271,7 +271,7 @@ class AnalyseDemandeTest extends TestCase
 
     // ── Formulaire, envoi et documents ──
 
-    public function test_form_gets_the_analysis_live(): void
+    public function test_le_formulaire_recoit_l_analyse_en_direct(): void
     {
         $this->site->update(['capacite_accueil' => 2]);
 
@@ -291,12 +291,12 @@ class AnalyseDemandeTest extends TestCase
             ->assertUnprocessable();
     }
 
-    public function test_live_analysis_requires_an_account(): void
+    public function test_l_analyse_en_direct_exige_un_compte(): void
     {
         $this->postJson(route('demandes.analyse'), ['site_id' => $this->site->id])->assertUnauthorized();
     }
 
-    public function test_submission_records_the_analysis_and_documents_propose_its_conditions(): void
+    public function test_la_soumission_enregistre_l_analyse_et_les_documents_proposent_ses_conditions(): void
     {
         $piece = $this->type->documentsRequis()->create(['libelle' => 'Synopsis']);
         $this->site->conditions()->create(['libelle' => 'Guide local obligatoire']);
@@ -324,7 +324,7 @@ class AnalyseDemandeTest extends TestCase
 
     // ── Administration des règles ──
 
-    public function test_admin_sets_capacity_and_permanent_rules_of_a_site(): void
+    public function test_l_admin_definit_la_capacite_et_les_regles_permanentes_d_un_site(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $gardee = $this->site->conditions()->create(['libelle' => 'Ancien texte']);
@@ -344,7 +344,7 @@ class AnalyseDemandeTest extends TestCase
         $this->assertSame('Nouveau texte', $gardee->fresh()->libelle);
     }
 
-    public function test_condition_of_a_blocking_period_is_not_kept(): void
+    public function test_la_condition_d_une_periode_bloquante_n_est_pas_retenue(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $champs = [

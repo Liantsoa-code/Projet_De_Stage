@@ -15,6 +15,10 @@ class DemandeStatutWorkflow
         'a_completer' => 2,
         'validee' => 3,
         'rejetee' => 3,
+        // AJOUT RAPIDE : nouveau statut et son rang (un statut ne peut qu'avancer vers un rang plus grand).
+        // Le créer aussi en base (migration comme ajouter_statut_retiree.php), dans PlateformeSeeder::statuts()
+        // et lui donner un badge dans resources/js/utils/statut.js. S'il est définitif, l'ajouter dans isTerminal().
+        // 'en_attente_paiement' => 3,
     ];
 
     /** Statuts depuis lesquels un validateur peut renvoyer le dossier au demandeur. */

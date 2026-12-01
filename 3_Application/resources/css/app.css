@@ -269,6 +269,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .badge-err { color: var(--signal); background: var(--signal-soft); }
 /* Retirée par le demandeur : gris */
 .badge-retire { color: var(--ink-2); background: var(--sunk); }
+/* AJOUT RAPIDE : badge d'un nouveau statut, à associer à son code dans resources/js/utils/statut.js
+.badge-paiement { color: var(--water); background: var(--sunk); }
+*/
 
 /* Hachures des périodes sensibles */
 .hatch {

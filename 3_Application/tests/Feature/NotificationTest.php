@@ -18,7 +18,7 @@ class NotificationTest extends TestCase
         }
     }
 
-    public function test_mark_all_as_read_only_affects_own_notifications(): void
+    public function test_tout_marquer_comme_lu_ne_touche_que_ses_propres_notifications(): void
     {
         $alice = User::factory()->create(['role' => 'demandeur']);
         $bob = User::factory()->create(['role' => 'demandeur']);
@@ -35,7 +35,7 @@ class NotificationTest extends TestCase
         $this->assertSame(2, Notification::where('user_id', $bob->id)->where('lu', false)->count());
     }
 
-    public function test_mark_all_as_read_requires_authentication(): void
+    public function test_tout_marquer_comme_lu_exige_d_etre_connecte(): void
     {
         $this->post(route('notifications.read-all'))->assertRedirect(route('login'));
     }

@@ -17,6 +17,9 @@ class Site extends Model
     protected $casts = [
         'polygone_coordonnees' => 'array',
         'capacite_accueil' => 'integer',
+        // AJOUT RAPIDE : nouvelle colonne de t_sites, à ajouter aussi dans $fillable ci-dessus
+        // et dans la validation de Admin\SiteController::valider()
+        // 'superficie_ha' => 'integer',
     ];
 
     protected static function booted(): void

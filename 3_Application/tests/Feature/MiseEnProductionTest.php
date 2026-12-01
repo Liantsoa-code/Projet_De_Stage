@@ -26,7 +26,7 @@ class MiseEnProductionTest extends TestCase
 
     private const MOT_DE_PASSE = 'Mot de passe (10 caractères minimum, avec au moins une lettre et un chiffre)';
 
-    public function test_a_new_account_must_confirm_its_email_before_using_the_platform(): void
+    public function test_un_nouveau_compte_doit_confirmer_son_email_avant_d_utiliser_la_plateforme(): void
     {
         Notification::fake();
 
@@ -49,7 +49,7 @@ class MiseEnProductionTest extends TestCase
         $this->actingAs($user->fresh())->get('/demandes')->assertOk();
     }
 
-    public function test_an_unverified_staff_account_cannot_reach_the_instruction(): void
+    public function test_un_compte_du_personnel_non_verifie_n_accede_pas_a_l_instruction(): void
     {
         $admin = User::factory()->unverified()->create(['role' => 'admin']);
 
@@ -57,7 +57,7 @@ class MiseEnProductionTest extends TestCase
         $this->actingAs($admin)->get('/admin/users')->assertRedirect(route('verification.notice'));
     }
 
-    public function test_weak_passwords_are_refused_in_french(): void
+    public function test_les_mots_de_passe_faibles_sont_refuses_en_francais(): void
     {
         $this->from('/register')->post('/register', [
             'name' => 'Test',
@@ -69,7 +69,7 @@ class MiseEnProductionTest extends TestCase
         $this->assertDatabaseMissing('t_users', ['email' => 'faible@exemple.mg']);
     }
 
-    public function test_registration_is_rate_limited_per_ip(): void
+    public function test_l_inscription_est_limitee_en_frequence_par_ip(): void
     {
         for ($i = 1; $i <= 5; $i++) {
             $this->from('/register')->post('/register', ['email' => "robot{$i}@exemple.mg"])
@@ -81,7 +81,7 @@ class MiseEnProductionTest extends TestCase
             ->assertSessionHasErrors(['email' => 'Trop de tentatives depuis votre connexion : patientez quelques minutes avant de réessayer.']);
     }
 
-    public function test_authentication_messages_and_reset_email_are_in_french(): void
+    public function test_les_messages_d_authentification_et_l_email_de_reinitialisation_sont_en_francais(): void
     {
         Notification::fake();
         $user = User::factory()->create();
@@ -99,7 +99,7 @@ class MiseEnProductionTest extends TestCase
         });
     }
 
-    public function test_reference_data_seeds_the_five_protected_areas_with_their_boundaries(): void
+    public function test_les_donnees_de_reference_creent_les_cinq_aires_protegees_avec_leurs_limites(): void
     {
         $this->seed(PlateformeSeeder::class);
 
@@ -121,7 +121,7 @@ class MiseEnProductionTest extends TestCase
         $this->assertSame('Description revue par l\'admin', Site::where('nom', 'Menabe Antimena')->value('description'));
     }
 
-    public function test_the_default_seeder_creates_no_demo_account_in_production(): void
+    public function test_le_seeder_par_defaut_ne_cree_aucun_compte_de_demo_en_production(): void
     {
         $this->app->detectEnvironment(fn () => 'production');
 
@@ -131,7 +131,7 @@ class MiseEnProductionTest extends TestCase
         $this->assertSame(0, User::count());
     }
 
-    public function test_the_admin_command_creates_a_verified_administrator(): void
+    public function test_la_commande_admin_cree_un_administrateur_verifie(): void
     {
         $this->artisan('plateforme:admin', ['email' => 'Direction@Fanamby.org'])
             ->expectsQuestion('Nom complet', 'Direction Fanamby')
@@ -147,7 +147,7 @@ class MiseEnProductionTest extends TestCase
         $this->actingAs($admin)->get('/admin/sites')->assertOk();
     }
 
-    public function test_the_admin_command_promotes_an_existing_account(): void
+    public function test_la_commande_admin_promeut_un_compte_existant(): void
     {
         $site = Site::create(['nom' => 'Menabe Antimena', 'description' => '', 'polygone_coordonnees' => []]);
         $user = User::factory()->unverified()->create(['role' => 'validateur']);
@@ -166,7 +166,7 @@ class MiseEnProductionTest extends TestCase
         $this->assertSame(0, $user->sites()->count());
     }
 
-    public function test_the_admin_command_refuses_a_weak_password(): void
+    public function test_la_commande_admin_refuse_un_mot_de_passe_faible(): void
     {
         $this->artisan('plateforme:admin', ['email' => 'direction@fanamby.org'])
             ->expectsQuestion('Nom complet', 'Direction Fanamby')
@@ -181,7 +181,7 @@ class MiseEnProductionTest extends TestCase
         $this->assertDatabaseMissing('t_users', ['email' => 'direction@fanamby.org']);
     }
 
-    public function test_dates_use_madagascar_time_and_keep_their_day(): void
+    public function test_les_dates_utilisent_l_heure_de_madagascar_et_gardent_leur_jour(): void
     {
         // Heure des documents officiels et de l'historique : celle de Madagascar (UTC+3)
         $this->assertSame('Indian/Antananarivo', config('app.timezone'));

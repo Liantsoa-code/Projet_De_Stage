@@ -81,6 +81,18 @@ const submit = () => form.put(route('admin.users.update', props.userEdit.id));
                                     <div class="role-option__desc">Gestion de la plateforme</div>
                                 </div>
                             </label>
+                            <!-- AJOUT RAPIDE : nouveau rôle (l'autoriser aussi dans Admin\UserController::update)
+                            <label class="role-option" :class="{ 'role-option--selected': form.role === 'guide' }">
+                                <input type="radio" v-model="form.role" value="guide" class="sr-only" />
+                                <div class="role-option__icon role-icon--observateur">
+                                    <Icon name="map-pin" />
+                                </div>
+                                <div>
+                                    <div class="role-option__name">Guide</div>
+                                    <div class="role-option__desc">Accompagne les équipes sur le terrain</div>
+                                </div>
+                            </label>
+                            -->
                         </div>
                         <InputError :message="form.errors.role" />
                     </div>

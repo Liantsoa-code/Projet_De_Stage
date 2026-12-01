@@ -25,6 +25,8 @@ class PagesVisibles
         'periodes_sensibles' => ['admin.periode-sensibles.*'],
         'types_demandes' => ['admin.type-demandes.*'],
         'utilisateurs' => ['admin.users.*'],
+        // AJOUT RAPIDE : clé de config/pages.php => noms des routes de la page ('*' pour toutes)
+        // 'statistiques' => ['statistiques.*'],
     ];
 
     public function handle(Request $request, Closure $next): Response

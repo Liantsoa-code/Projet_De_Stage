@@ -50,7 +50,7 @@ class JeuDeDonneesTest extends TestCase
         ], $attrs));
     }
 
-    public function test_script_splits_into_complete_statements(): void
+    public function test_le_script_se_decoupe_en_instructions_completes(): void
     {
         $instructions = DonneesTest::instructions(file_get_contents(base_path(DonneesTest::FICHIER)));
 
@@ -61,7 +61,7 @@ class JeuDeDonneesTest extends TestCase
         }
     }
 
-    public function test_missing_attachments_get_a_demo_pdf_and_existing_ones_are_kept(): void
+    public function test_les_pieces_manquantes_recoivent_un_pdf_de_demo_et_les_existantes_sont_gardees(): void
     {
         $demande = $this->demande('soumise');
         foreach (['present', 'absent'] as $nom) {
@@ -76,7 +76,7 @@ class JeuDeDonneesTest extends TestCase
         $this->assertSame(0, DonneesTest::piecesFactices());
     }
 
-    public function test_submitted_requests_are_analysed_again_drafts_are_not(): void
+    public function test_les_demandes_soumises_sont_reanalysees_mais_pas_les_brouillons(): void
     {
         $this->site->conditions()->create(['libelle' => 'Guide local obligatoire']);
         $envoyee = $this->demande('soumise', ['resultats_analyse' => [['type' => 'avertissement', 'message' => 'Ancien format']]]);
@@ -88,7 +88,7 @@ class JeuDeDonneesTest extends TestCase
         $this->assertSame([], $brouillon->fresh()->resultats_analyse);
     }
 
-    public function test_command_is_refused_in_production(): void
+    public function test_la_commande_est_refusee_en_production(): void
     {
         $this->app['env'] = 'production';
 

@@ -37,6 +37,8 @@ class DatabaseSeeder extends Seeder
             // Observateur : suit tous les dossiers sans décider, et signale les problèmes
             ['name' => 'Nirina Observatrice', 'email' => 'observateur@fanamby.org', 'role' => 'observateur',
                 'organisation' => 'Association Fanamby', 'fonction' => 'Chargée de suivi et évaluation'],
+            // AJOUT RAPIDE : nouveau compte de démonstration (mot de passe « password »), créé par php artisan db:seed
+            // ['name' => 'Bob Demandeur', 'email' => 'bob@exemple.com', 'role' => 'demandeur'],
         ];
 
         foreach ($comptes as $compte) {

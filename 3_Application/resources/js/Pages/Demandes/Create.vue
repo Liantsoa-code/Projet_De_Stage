@@ -71,6 +71,9 @@ const form = useForm({
     // Signature : le nom complet du profil, retapé à chaque envoi
     signature: '',
     message_complement: '',
+    // AJOUT RAPIDE : nouveau champ envoyé au serveur (même nom que dans DemandeRequest::rules()).
+    // L'ajouter aussi dans les champs de son étape (ETAPES) et, s'il est obligatoire, dans erreursEtape().
+    // materiel: props.demande?.materiel ?? '',
 });
 
 const typeSelectionne = computed(() => props.types.find(t => t.id === form.type_demande_id));
@@ -249,6 +252,8 @@ const pieces = computed(() => piecesRequises.value.map((doc) => {
 
 // ── Parcours en étapes : chaque étape est vérifiée avant de passer à la suivante ──
 // titre : libellé court de la barre d'étapes ; entete : titre affiché au-dessus de l'étape
+// AJOUT RAPIDE : un nouveau champ va dans « champs » de son étape (ex. 'materiel' dans l'étape 'projet'),
+// pour que ses erreurs ramènent à la bonne étape.
 const ETAPES = [
     { id: 'demandeur', titre: 'Demandeur', entete: 'I. Informations sur le demandeur', champs: ['organisation', 'fonction', 'adresse', 'telephone'] },
     { id: 'projet', titre: 'Projet', entete: 'II. Informations sur la demande', champs: ['titre', 'type_demande_id', 'type_precision', 'description', 'objectifs', 'clarification'] },
@@ -280,6 +285,8 @@ function erreursEtape(id) {
         if (vide(form.description)) err.description = 'Résumez le projet.';
         if (vide(form.objectifs)) err.objectifs = 'Indiquez le ou les objectifs principaux du projet.';
         if (props.clarificationDemandee && vide(form.clarification)) err.clarification = 'Répondez au point à clarifier demandé par le validateur.';
+        // AJOUT RAPIDE : contrôle d'un nouveau champ obligatoire (même message que dans DemandeRequest::messages())
+        // if (vide(form.materiel)) err.materiel = 'Indiquez le matériel de prise de vue (drone, trépied…).';
     } else if (id === 'aire') {
         if (!form.site_id) err.site_id = 'Choisissez une aire protégée.';
         if (!form.date_arrivee) err.date_arrivee = 'Indiquez la date d\'arrivée sur le terrain.';

@@ -54,7 +54,7 @@ class DemandePolicyTest extends TestCase
 
     // ── Décision : jamais sur sa propre demande ──
 
-    public function test_admin_cannot_decide_on_own_demande(): void
+    public function test_l_admin_ne_peut_pas_decider_sur_sa_propre_demande(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $demande = $this->makeDemande($admin);
@@ -62,7 +62,7 @@ class DemandePolicyTest extends TestCase
         $this->assertFalse($admin->can('decider', $demande));
     }
 
-    public function test_other_admin_can_decide_on_admin_demande(): void
+    public function test_un_autre_admin_peut_decider_sur_la_demande_d_un_admin(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $otherAdmin = User::factory()->create(['role' => 'admin']);
@@ -71,7 +71,7 @@ class DemandePolicyTest extends TestCase
         $this->assertTrue($otherAdmin->can('decider', $demande));
     }
 
-    public function test_site_validateur_can_decide_on_admin_demande(): void
+    public function test_le_validateur_du_site_peut_decider_sur_la_demande_d_un_admin(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $demande = $this->makeDemande($admin);
@@ -79,7 +79,7 @@ class DemandePolicyTest extends TestCase
         $this->assertTrue($this->validateurDuSite()->can('decider', $demande));
     }
 
-    public function test_validateur_cannot_decide_on_own_demande(): void
+    public function test_le_validateur_ne_peut_pas_decider_sur_sa_propre_demande(): void
     {
         $validateur = $this->validateurDuSite();
         $demande = $this->makeDemande($validateur);
@@ -89,7 +89,7 @@ class DemandePolicyTest extends TestCase
 
     // ── Instruction : sites assignés, brouillons invisibles ──
 
-    public function test_validateur_of_another_site_cannot_open_the_file(): void
+    public function test_un_validateur_d_un_autre_site_ne_peut_pas_ouvrir_le_dossier(): void
     {
         $autreSite = Site::create(['nom' => 'Site B', 'description' => '', 'polygone_coordonnees' => []]);
         $demande = $this->makeDemande(User::factory()->create(['role' => 'demandeur']));
@@ -98,7 +98,7 @@ class DemandePolicyTest extends TestCase
         $this->assertFalse($this->validateurDuSite($autreSite)->can('consulterFichiers', $demande));
     }
 
-    public function test_draft_does_not_exist_for_deciders_but_stays_readable_by_its_author(): void
+    public function test_un_brouillon_n_existe_pas_pour_les_decideurs_mais_reste_lisible_par_son_auteur(): void
     {
         $demandeur = User::factory()->create(['role' => 'demandeur']);
         $admin = User::factory()->create(['role' => 'admin']);
@@ -113,7 +113,7 @@ class DemandePolicyTest extends TestCase
 
     // ── Espace demandeur : modification et suppression selon le statut ──
 
-    public function test_author_edits_only_drafts_and_files_to_complete_and_deletes_only_drafts(): void
+    public function test_l_auteur_ne_modifie_que_brouillons_et_dossiers_a_completer_et_ne_supprime_que_les_brouillons(): void
     {
         $demandeur = User::factory()->create(['role' => 'demandeur']);
 
@@ -125,7 +125,7 @@ class DemandePolicyTest extends TestCase
         $this->assertFalse($demandeur->can('delete', $this->makeDemande($demandeur, 'a_completer')));
     }
 
-    public function test_nobody_but_the_author_uses_the_requester_space(): void
+    public function test_seul_l_auteur_utilise_l_espace_demandeur(): void
     {
         $demande = $this->makeDemande(User::factory()->create(['role' => 'demandeur']), 'brouillon');
         $admin = User::factory()->create(['role' => 'admin']);
@@ -137,7 +137,7 @@ class DemandePolicyTest extends TestCase
 
     // ── PDF officiels ──
 
-    public function test_official_pdf_only_for_a_validated_demande(): void
+    public function test_le_pdf_officiel_est_reserve_a_une_demande_validee(): void
     {
         $demandeur = User::factory()->create(['role' => 'demandeur']);
 

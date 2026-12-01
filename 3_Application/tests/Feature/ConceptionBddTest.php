@@ -77,7 +77,7 @@ class ConceptionBddTest extends TestCase
 
     // ── RG09 : la soumission est historisée ──
 
-    public function test_direct_submission_is_recorded_in_history(): void
+    public function test_une_soumission_directe_est_enregistree_dans_l_historique(): void
     {
         $this->actingAs($this->demandeur)->post(route('demandes.store'), $this->payload())->assertSessionHasNoErrors();
 
@@ -89,7 +89,7 @@ class ConceptionBddTest extends TestCase
         $this->assertSame($this->demandeur->id, $entree->user_id);
     }
 
-    public function test_draft_has_no_history_until_it_is_submitted(): void
+    public function test_un_brouillon_n_a_pas_d_historique_avant_sa_soumission(): void
     {
         $this->actingAs($this->demandeur)->post(route('demandes.store'), $this->payload(['action' => 'brouillon']));
         $demande = Demande::firstOrFail();
@@ -107,7 +107,7 @@ class ConceptionBddTest extends TestCase
 
     // ── 1NF : pièces requises et règles en tables filles ──
 
-    public function test_renaming_a_required_document_keeps_uploaded_files_attached(): void
+    public function test_renommer_une_piece_requise_garde_les_fichiers_deposes_rattaches(): void
     {
         $this->actingAs($this->demandeur)->post(route('demandes.store'), $this->payload(['action' => 'brouillon']));
         $document = Document::firstOrFail();
@@ -130,7 +130,7 @@ class ConceptionBddTest extends TestCase
         $this->assertTrue(Storage::exists($document->chemin));
     }
 
-    public function test_removing_a_required_document_keeps_files_of_submitted_requests(): void
+    public function test_retirer_une_piece_requise_garde_les_fichiers_des_demandes_soumises(): void
     {
         $demande = $this->makeDemande();
         $document = Document::create([
@@ -150,7 +150,7 @@ class ConceptionBddTest extends TestCase
         $this->assertSame('Protocole', $document->fresh()->type_document);
     }
 
-    public function test_type_cannot_list_the_same_document_twice(): void
+    public function test_un_type_ne_peut_pas_lister_deux_fois_la_meme_piece(): void
     {
         $this->actingAs($this->admin)->post(route('admin.type-demandes.store'), [
             'libelle' => 'Tournage',
@@ -160,7 +160,7 @@ class ConceptionBddTest extends TestCase
         $this->assertDatabaseMissing('t_type_demandes', ['libelle' => 'Tournage']);
     }
 
-    public function test_specific_rules_appear_in_the_terms_of_reference(): void
+    public function test_les_regles_specifiques_apparaissent_dans_le_cahier_des_charges(): void
     {
         $html = view('pdf.cahier_charges', DocumentsOfficiels::donneesVue($this->makeDemande(), 'cahier_charges'))->render();
 
@@ -169,21 +169,21 @@ class ConceptionBddTest extends TestCase
 
     // ── Modèle physique : CHECK et RESTRICT appliqués par la base ──
 
-    public function test_database_rejects_request_ending_before_it_starts(): void
+    public function test_la_base_refuse_une_demande_qui_finit_avant_de_commencer(): void
     {
         $this->expectException(QueryException::class);
 
         $this->makeDemande(['date_debut' => now()->addDays(10)->toDateString(), 'date_fin' => now()->addDays(5)->toDateString()]);
     }
 
-    public function test_database_rejects_empty_team(): void
+    public function test_la_base_refuse_une_equipe_vide(): void
     {
         $this->expectException(QueryException::class);
 
         $this->makeDemande(['equipe_nombre' => 0]);
     }
 
-    public function test_database_rejects_sensitive_period_ending_before_it_starts(): void
+    public function test_la_base_refuse_une_periode_sensible_qui_finit_avant_de_commencer(): void
     {
         $this->expectException(QueryException::class);
 
@@ -193,7 +193,7 @@ class ConceptionBddTest extends TestCase
         ]);
     }
 
-    public function test_database_refuses_to_delete_a_site_or_type_still_in_use(): void
+    public function test_la_base_refuse_de_supprimer_un_site_ou_un_type_encore_utilise(): void
     {
         $this->makeDemande();
 

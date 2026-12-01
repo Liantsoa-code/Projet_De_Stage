@@ -19,4 +19,8 @@ return [
     'types_demandes' => true,
     'utilisateurs' => true,
 
+    // AJOUT RAPIDE : nouvelle page masquable. Ajouter sa clé ici, ses routes dans
+    // App\Http\Middleware\PagesVisibles::ROUTES et 'page' => 'cle' sur son lien du menu (AuthenticatedLayout.vue).
+    // 'statistiques' => true,
+
 ];

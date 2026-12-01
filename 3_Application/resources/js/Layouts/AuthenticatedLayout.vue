@@ -25,6 +25,7 @@ watch(() => page.url, () => {
     
 });
 
+// AJOUT RAPIDE : nouveau rôle affiché sous le nom de l'utilisateur, ex. guide: 'Guide'
 const ROLE_LABELS = { admin: 'Admin', validateur: 'Validateur', demandeur: 'Demandeur', observateur: 'Observateur' };
 
 const navGroups = computed(() => {
@@ -65,9 +66,22 @@ const navGroups = computed(() => {
                 { label: 'Périodes sensibles', route: 'admin.periode-sensibles.index', match: ['admin.periode-sensibles.*'], icon: 'calendar-x', page: 'periodes_sensibles' },
                 { label: 'Types de demandes', route: 'admin.type-demandes.index', match: ['admin.type-demandes.*'], icon: 'stack', page: 'types_demandes' },
                 { label: 'Utilisateurs', route: 'admin.users.index', match: ['admin.users.*'], icon: 'users', page: 'utilisateurs' },
+                // AJOUT RAPIDE : nouveau lien du menu admin. route = nom dans routes/web.php, icon = clé de Components/Icon.vue,
+                // page = clé de config/pages.php (facultatif, pour pouvoir masquer la page)
+                // { label: 'Équipements', route: 'admin.equipements.index', match: ['admin.equipements.*'], icon: 'film-slate' },
             ],
         });
     }
+
+    // AJOUT RAPIDE : nouveau groupe du menu, réservé à un rôle
+    // if (suitLesDossiers.value) {
+    //     groups.push({
+    //         label: 'Suivi',
+    //         items: [
+    //             { label: 'Statistiques', route: 'statistiques.index', match: ['statistiques.*'], icon: 'squares-four', page: 'statistiques' },
+    //         ],
+    //     });
+    // }
 
     // Pages masquées dans config/pages.php, puis groupes devenus vides
     return groups

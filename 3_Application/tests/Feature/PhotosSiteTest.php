@@ -39,7 +39,7 @@ class PhotosSiteTest extends TestCase
         ] + $champs);
     }
 
-    public function test_an_uploaded_photo_is_reduced_to_a_large_image_and_a_thumbnail(): void
+    public function test_une_photo_deposee_est_reduite_en_grande_image_et_en_vignette(): void
     {
         $this->ajouter(4000, 3000, ['legende' => 'Forêt humide', 'credit' => 'Fanamby'])->assertSessionHasNoErrors();
 
@@ -52,14 +52,14 @@ class PhotosSiteTest extends TestCase
         $this->assertCount(2, Storage::allFiles("sites/{$this->site->id}"));
     }
 
-    public function test_a_small_photo_is_not_enlarged(): void
+    public function test_une_petite_photo_n_est_pas_agrandie(): void
     {
         $this->ajouter(800, 600)->assertSessionHasNoErrors();
 
         $this->assertSame([800, 600], [PhotoSite::sole()->largeur, PhotoSite::sole()->hauteur]);
     }
 
-    public function test_only_images_are_accepted_and_the_gallery_is_limited(): void
+    public function test_seules_les_images_sont_acceptees_et_la_galerie_est_limitee(): void
     {
         $this->actingAs($this->admin)
             ->post(route('admin.sites.photos.store', $this->site), ['photo' => UploadedFile::fake()->create('notes.pdf', 100, 'application/pdf')])
@@ -72,7 +72,7 @@ class PhotosSiteTest extends TestCase
         $this->assertSame(PhotosSite::MAX, $this->site->photos()->count());
     }
 
-    public function test_only_admins_manage_photos(): void
+    public function test_seuls_les_admins_gerent_les_photos(): void
     {
         $this->ajouter()->assertSessionHasNoErrors();
         $photo = PhotoSite::sole();
@@ -85,7 +85,7 @@ class PhotosSiteTest extends TestCase
         $this->assertSame(1, PhotoSite::count());
     }
 
-    public function test_caption_order_and_deletion(): void
+    public function test_legende_ordre_et_suppression(): void
     {
         $this->ajouter()->assertSessionHasNoErrors();
         $this->ajouter()->assertSessionHasNoErrors();
@@ -107,7 +107,7 @@ class PhotosSiteTest extends TestCase
         $this->assertFalse(Storage::exists($premiere->chemin_vignette));
     }
 
-    public function test_a_photo_of_another_site_cannot_be_edited_through_this_one(): void
+    public function test_une_photo_d_un_autre_site_ne_peut_pas_etre_modifiee_via_celui_ci(): void
     {
         $this->ajouter()->assertSessionHasNoErrors();
         $autre = Site::create(['nom' => 'Isalo', 'description' => '', 'polygone_coordonnees' => []]);
@@ -120,7 +120,7 @@ class PhotosSiteTest extends TestCase
             ->assertSessionHasErrors('ordre.0');
     }
 
-    public function test_the_gallery_and_its_files_are_public(): void
+    public function test_la_galerie_et_ses_fichiers_sont_publics(): void
     {
         $this->site->update(['lien_photos' => 'https://photos.example.org/andasibe']);
         $this->ajouter(2000, 1000, ['legende' => 'Indri'])->assertSessionHasNoErrors();
@@ -140,7 +140,7 @@ class PhotosSiteTest extends TestCase
         $this->get(route('sites.photos.fichier', [$photo->id, 'originale']))->assertNotFound();
     }
 
-    public function test_maps_know_which_sites_have_photos(): void
+    public function test_les_cartes_savent_quels_sites_ont_des_photos(): void
     {
         $this->ajouter()->assertSessionHasNoErrors();
 
@@ -154,7 +154,7 @@ class PhotosSiteTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->where('sites.0.nb_photos', 1));
     }
 
-    public function test_the_image_bank_link_must_be_a_web_address(): void
+    public function test_le_lien_de_la_banque_d_images_doit_etre_une_adresse_web(): void
     {
         $donnees = ['nom' => 'Andasibe', 'conditions' => [], 'polygone_coordonnees' => []];
 
@@ -168,7 +168,7 @@ class PhotosSiteTest extends TestCase
         $this->assertSame('https://photos.example.org/andasibe', $this->site->fresh()->lien_photos);
     }
 
-    public function test_deleting_a_site_removes_its_photo_files(): void
+    public function test_supprimer_un_site_efface_ses_fichiers_photo(): void
     {
         $this->ajouter()->assertSessionHasNoErrors();
 

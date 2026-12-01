@@ -42,6 +42,8 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         $validated = $request->validate([
+            // AJOUT RAPIDE : nouveau rôle, l'ajouter à cette liste (ex. in:demandeur,validateur,admin,observateur,guide)
+            // et dans les cases de Admin/Users/Edit.vue, les filtres de Admin/Users/Index.vue et ROLE_LABELS (AuthenticatedLayout.vue).
             'role' => 'required|in:demandeur,validateur,admin,observateur',
             'sites' => 'nullable|array', // Identifiants des sites (si validateur)
             'sites.*' => 'integer|exists:t_sites,id',

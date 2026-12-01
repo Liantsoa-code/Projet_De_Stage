@@ -24,3 +24,24 @@ return new class extends Migration
         Schema::table('t_demandes', fn (Blueprint $table) => $table->dropColumn('derogation_motif'));
     }
 };
+
+// AJOUT RAPIDE : modèle pour ajouter une colonne. Ne pas modifier ce fichier (migration déjà passée) :
+// 1. php artisan make:migration ajouter_materiel_demandes
+// 2. coller ce contenu dans le nouveau fichier de database/migrations, puis php artisan migrate
+// 3. suivre le champ « materiel » : Demande::$fillable, DemandeRequest::rules(), DemandeController::champsProjet(),
+//    Demandes/Create.vue (useForm), Partials/EtapeProjet.vue (saisie), Demandes/Show.vue et Validateur/Demandes/Show.vue (affichage)
+//
+// return new class extends Migration
+// {
+//     public function up(): void
+//     {
+//         Schema::table('t_demandes', function (Blueprint $table) {
+//             $table->string('materiel', 500)->nullable()->after('equipe_nombre');
+//         });
+//     }
+//
+//     public function down(): void
+//     {
+//         Schema::table('t_demandes', fn (Blueprint $table) => $table->dropColumn('materiel'));
+//     }
+// };

@@ -146,6 +146,13 @@ const retirer = () => retrait.post(route('demandes.retirer', props.demande.id), 
                     <p class="panel__text">{{ demande.objectifs || '—' }}</p>
                 </section>
 
+                <!-- AJOUT RAPIDE : nouveau bloc sur la fiche du demandeur (champ de t_demandes, envoyé avec « demande »)
+                <section v-if="demande.materiel" class="panel">
+                    <header class="panel__head"><h2>Matériel de prise de vue</h2></header>
+                    <p class="panel__text">{{ demande.materiel }}</p>
+                </section>
+                -->
+
                 <!-- Réponse à un point à clarifier demandé lors d'un complément -->
                 <section v-if="demande.clarification" class="panel">
                     <header class="panel__head"><h2>Votre clarification</h2></header>

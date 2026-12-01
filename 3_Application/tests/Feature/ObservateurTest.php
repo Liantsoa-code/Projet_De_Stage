@@ -80,7 +80,7 @@ class ObservateurTest extends TestCase
 
     // ── Lecture seule ──
 
-    public function test_observer_sees_every_site_in_read_only(): void
+    public function test_l_observateur_voit_tous_les_sites_en_lecture_seule(): void
     {
         $ici = $this->makeDemande();
         $ailleurs = $this->makeDemande('soumise', $this->autreSite);
@@ -109,7 +109,7 @@ class ObservateurTest extends TestCase
         $this->assertNotNull($ici);
     }
 
-    public function test_observer_can_never_decide_nor_edit_documents(): void
+    public function test_l_observateur_ne_peut_jamais_decider_ni_modifier_les_documents(): void
     {
         $demande = $this->makeDemande();
 
@@ -132,7 +132,7 @@ class ObservateurTest extends TestCase
         $this->assertSame(3, $demande->documentsOfficiels()->count());
     }
 
-    public function test_observer_downloads_attachments_and_official_pdfs_but_not_word(): void
+    public function test_l_observateur_telecharge_les_pieces_jointes_et_les_pdf_officiels_mais_pas_le_word(): void
     {
         $demande = $this->makeDemande('validee');
         Storage::put("demandes/{$demande->id}/protocole.pdf", 'contenu');
@@ -144,14 +144,14 @@ class ObservateurTest extends TestCase
         $this->actingAs($this->observateur)->get(route('demandes.pdf.autorisation', [$demande, 'format' => 'docx']))->assertForbidden();
     }
 
-    public function test_observer_does_not_reach_references_or_administration(): void
+    public function test_l_observateur_n_accede_ni_aux_references_ni_a_l_administration(): void
     {
         $this->actingAs($this->observateur)->get(route('references.index'))->assertForbidden();
         $this->actingAs($this->observateur)->get(route('admin.sites.index'))->assertForbidden();
         $this->actingAs($this->observateur)->get(route('admin.users.index'))->assertForbidden();
     }
 
-    public function test_a_draft_does_not_exist_for_the_observer(): void
+    public function test_un_brouillon_n_existe_pas_pour_l_observateur(): void
     {
         $brouillon = Demande::create([
             'user_id' => $this->demandeur->id, 'site_id' => $this->site->id, 'type_demande_id' => $this->type->id,
@@ -161,7 +161,7 @@ class ObservateurTest extends TestCase
         $this->actingAs($this->observateur)->get(route('validateur.demandes.show', $brouillon))->assertNotFound();
     }
 
-    public function test_observers_are_notified_of_new_demandes(): void
+    public function test_les_observateurs_sont_notifies_des_nouvelles_demandes(): void
     {
         $this->actingAs($this->demandeur)->post(route('demandes.store'), array_merge($this->champsFormulaire($this->demandeur), [
             'site_id' => $this->autreSite->id,
@@ -175,7 +175,7 @@ class ObservateurTest extends TestCase
         $this->assertTrue(Notification::where('user_id', $this->observateur->id)->where('contenu', 'like', 'Nouvelle demande pour « Isalo »%suivre%')->exists());
     }
 
-    public function test_an_admin_can_make_someone_an_observer(): void
+    public function test_un_admin_peut_nommer_quelqu_un_observateur(): void
     {
         $this->actingAs($this->admin)
             ->put(route('admin.users.update', $this->demandeur), ['role' => 'observateur', 'sites' => []])
@@ -186,7 +186,7 @@ class ObservateurTest extends TestCase
 
     // ── Signalements ──
 
-    public function test_a_report_notifies_the_site_deciders_and_the_demandeur(): void
+    public function test_un_signalement_notifie_les_decideurs_du_site_et_le_demandeur(): void
     {
         $demande = $this->makeDemande();
         $validateurAilleurs = User::factory()->create(['role' => 'validateur']);
@@ -208,7 +208,7 @@ class ObservateurTest extends TestCase
         $this->assertSame('pieces', $pourDemandeur->etape);
     }
 
-    public function test_report_notification_takes_the_demandeur_to_the_part_while_the_dossier_is_editable(): void
+    public function test_la_notification_de_signalement_mene_le_demandeur_a_la_partie_tant_que_le_dossier_est_modifiable(): void
     {
         $demande = $this->makeDemande();
         $demande->update(['statut_id' => Statut::where('code', 'a_completer')->value('id')]);
@@ -227,7 +227,7 @@ class ObservateurTest extends TestCase
             ->assertRedirect(route('demandes.show', $demande));
     }
 
-    public function test_validators_can_report_but_not_the_demandeur_nor_another_site(): void
+    public function test_les_validateurs_peuvent_signaler_mais_ni_le_demandeur_ni_un_autre_site(): void
     {
         $demande = $this->makeDemande();
 
@@ -245,7 +245,7 @@ class ObservateurTest extends TestCase
         $this->assertSame(1, Signalement::count());
     }
 
-    public function test_a_site_validator_handles_a_report_and_the_observer_is_told(): void
+    public function test_un_validateur_du_site_traite_un_signalement_et_l_observateur_est_prevenu(): void
     {
         $demande = $this->makeDemande();
         $this->signaler($this->observateur, $demande);
@@ -272,7 +272,7 @@ class ObservateurTest extends TestCase
         $this->assertSame('Complément demandé au demandeur.', $signalement->fresh()->reponse);
     }
 
-    public function test_reports_appear_on_the_dossier_and_the_dashboards_but_never_for_the_demandeur(): void
+    public function test_les_signalements_apparaissent_sur_le_dossier_et_les_tableaux_de_bord_mais_jamais_pour_le_demandeur(): void
     {
         $demande = $this->makeDemande('soumise');
         $this->signaler($this->observateur, $demande);
@@ -298,7 +298,7 @@ class ObservateurTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->missing('signalements'));
     }
 
-    public function test_a_report_can_send_the_dossier_back_so_the_demandeur_can_fix_it(): void
+    public function test_un_signalement_peut_renvoyer_le_dossier_pour_que_le_demandeur_le_corrige(): void
     {
         $demande = $this->makeDemande();
         $this->signaler($this->observateur, $demande);
@@ -345,7 +345,7 @@ class ObservateurTest extends TestCase
             ->assertRedirect(route('demandes.edit', ['demande' => $demande->id, 'etape' => 'pieces']));
     }
 
-    public function test_only_a_decider_can_send_a_report_back_and_only_while_the_dossier_is_being_examined(): void
+    public function test_seul_un_decideur_peut_renvoyer_un_signalement_et_seulement_pendant_l_examen_du_dossier(): void
     {
         $demande = $this->makeDemande();
         $this->signaler($this->observateur, $demande);
@@ -377,7 +377,7 @@ class ObservateurTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->where('peutDemanderComplement', false));
     }
 
-    public function test_a_report_of_another_dossier_cannot_be_handled_through_this_one(): void
+    public function test_le_signalement_d_un_autre_dossier_ne_peut_pas_etre_traite_via_celui_ci(): void
     {
         $demande = $this->makeDemande();
         $autre = $this->makeDemande();
@@ -388,7 +388,7 @@ class ObservateurTest extends TestCase
             ->assertNotFound();
     }
 
-    public function test_reports_survive_the_deletion_of_their_author(): void
+    public function test_les_signalements_survivent_a_la_suppression_de_leur_auteur(): void
     {
         $demande = $this->makeDemande();
         $this->signaler($this->observateur, $demande);

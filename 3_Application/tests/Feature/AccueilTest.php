@@ -14,7 +14,7 @@ class AccueilTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_homepage_shows_site_changes_despite_the_cache(): void
+    public function test_l_accueil_affiche_les_modifications_des_sites_malgre_le_cache(): void
     {
         $andasibe = Site::create(['nom' => 'Andasibe', 'description' => '', 'polygone_coordonnees' => []]);
 

@@ -31,6 +31,8 @@ const { filters, reset, isActive } = useListFilters('validateur.demandes.index',
     type_demande_id: props.filters.type_demande_id ?? [],
     du: props.filters.du ?? '',
     au: props.filters.au ?? '',
+    // AJOUT RAPIDE : nouveau filtre envoyé dans l'adresse (?derogation=1), lu par filteredQuery() du contrôleur
+    // derogation: props.filters.derogation ?? false,
 });
 
 const optionsStatut = computed(() => props.statuts.map((s) => ({ value: s.code, label: s.libelle })));
@@ -78,6 +80,11 @@ const ouvrir = (d) => router.visit(route('validateur.demandes.show', d.id));
             <label class="filter-field">
                 au <input v-model="filters.au" type="date" class="gf-input" :min="filters.du || undefined" />
             </label>
+            <!-- AJOUT RAPIDE : champ du nouveau filtre
+            <label class="filter-field">
+                <input v-model="filters.derogation" type="checkbox" /> Dérogations seulement
+            </label>
+            -->
             <button v-if="isActive()" type="button" class="filter-reset" @click="reset">Réinitialiser</button>
         </div>
 

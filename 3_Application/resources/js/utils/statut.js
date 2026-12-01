@@ -7,6 +7,8 @@ const BADGES = {
     validee: 'badge-ok',
     rejetee: 'badge-err',
     retiree: 'badge-retire',
+    // AJOUT RAPIDE : badge d'un nouveau statut (code de t_statuts => classe badge-* de resources/css/app.css)
+    // en_attente_paiement: 'badge-todo',
 };
 
 export function statutBadgeClass(code) {

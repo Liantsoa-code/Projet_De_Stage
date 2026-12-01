@@ -46,15 +46,15 @@ Toutes les tables portent le préfixe t_ (tables techniques de Laravel comprises
 - t_documents_requis (id, #type_demande_id, libelle, reutilisable) — pièces exigées par type
 - t_regles_specifiques (id, #type_demande_id, libelle) — règles du cahier des charges
 - t_demandes (id, #user_id, #site_id, #type_demande_id, #statut_id, titre, type_precision,
-  description, objectifs, date_arrivee, date_debut, date_fin, equipe_nombre, date_soumission,
-  resultats_analyse)
+  description, objectifs, clarification, derogation_motif, date_arrivee, date_debut, date_fin,
+  equipe_nombre, date_soumission, resultats_analyse)
 - t_documents (id, #demande_id, #document_requis_id (*), nom_fichier, chemin, type_document)
 - t_historique_statuts (id, #demande_id, #user_id (*), #ancien_statut_id (*),
-  #nouveau_statut_id, commentaire, date_changement)
+  #nouveau_statut_id, commentaire, partie, date_changement) — partie : ce qu'un complément demande de compléter
 - t_periode_sensibles (id, #site_id, date_debut, date_fin, description, niveau_restriction, condition_proposee)
-- t_notifications (id, #user_id, #demande_id (*), contenu, lu, date_envoi)
+- t_notifications (id, #user_id, #demande_id (*), contenu, etape, lu, date_envoi) — etape : partie du formulaire à ouvrir
 - t_documents_officiels (id, #demande_id, #genere_par (*), type, contenu) — autorisation, cahier des charges et convention relus
-- t_signalements (id, #demande_id, #user_id (*), partie, message, reponse, #traite_par (*), traite_le) — internes à l'équipe
+- t_signalements (id, #demande_id, #user_id (*), partie, message, reponse, #traite_par (*), traite_le) — traités par l'équipe ; le demandeur en est prévenu, sans le nom de l'auteur
 - t_documents_reference (id, #user_id (*), titre, description, nom_fichier, chemin, type_mime, taille)
 - t_modeles_reference (id, titre, description, usage, icone, automatique, contenu)
 

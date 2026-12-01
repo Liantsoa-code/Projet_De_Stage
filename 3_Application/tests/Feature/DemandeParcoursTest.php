@@ -81,7 +81,7 @@ class DemandeParcoursTest extends TestCase
 
     // ── Tableau de bord demandeur ──
 
-    public function test_dashboard_lists_pending_requests_with_last_validator_comment(): void
+    public function test_le_tableau_de_bord_liste_les_demandes_en_attente_avec_le_dernier_commentaire_du_validateur(): void
     {
         $aCompleter = $this->makeDemande('a_completer');
         HistoriqueStatut::create([
@@ -110,7 +110,7 @@ class DemandeParcoursTest extends TestCase
 
     // ── Brouillons ──
 
-    public function test_draft_only_requires_site_and_type(): void
+    public function test_le_brouillon_n_exige_que_le_site_et_le_type(): void
     {
         $this->actingAs($this->demandeur)
             ->post(route('demandes.store'), [
@@ -128,7 +128,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertSame(0, Notification::count());
     }
 
-    public function test_draft_is_invisible_to_validateur(): void
+    public function test_le_brouillon_est_invisible_pour_le_validateur(): void
     {
         $brouillon = $this->makeDemande('brouillon');
         Storage::put("demandes/{$brouillon->id}/p.pdf", 'x');
@@ -142,7 +142,7 @@ class DemandeParcoursTest extends TestCase
         $this->actingAs($this->validateur)->get(route('documents.show', $document))->assertForbidden();
     }
 
-    public function test_draft_can_be_submitted_later_reusing_uploaded_document(): void
+    public function test_le_brouillon_peut_etre_soumis_plus_tard_en_reutilisant_la_piece_deposee(): void
     {
         $this->actingAs($this->demandeur)
             ->post(route('demandes.store'), $this->payload(['action' => 'brouillon']))
@@ -165,7 +165,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertTrue(Notification::where('user_id', $this->validateur->id)->where('demande_id', $demande->id)->exists());
     }
 
-    public function test_only_drafts_can_be_deleted(): void
+    public function test_seuls_les_brouillons_peuvent_etre_supprimes(): void
     {
         $brouillon = $this->makeDemande('brouillon');
         $soumise = $this->makeDemande('soumise');
@@ -177,7 +177,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertModelExists($soumise);
     }
 
-    public function test_submitted_demande_cannot_be_edited(): void
+    public function test_une_demande_soumise_ne_peut_pas_etre_modifiee(): void
     {
         $soumise = $this->makeDemande('soumise');
 
@@ -186,7 +186,7 @@ class DemandeParcoursTest extends TestCase
 
     // ── Compléments ──
 
-    public function test_complement_round_trip(): void
+    public function test_aller_retour_d_un_complement(): void
     {
         $demande = $this->makeDemande('en_analyse');
         $Acompleter = Statut::where('code', 'a_completer')->firstOrFail();
@@ -226,7 +226,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertTrue(Notification::where('user_id', $this->validateur->id)->where('contenu', 'like', '%a complété son dossier%')->exists());
     }
 
-    public function test_status_change_emails_demandeur_and_team_but_not_decider(): void
+    public function test_un_changement_de_statut_previent_par_email_le_demandeur_et_l_equipe_mais_pas_le_decideur(): void
     {
         Mail::fake();
         $collegue = User::factory()->create(['role' => 'validateur']);
@@ -253,7 +253,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertTrue(Notification::where('user_id', $collegue->id)->where('demande_id', $demande->id)->exists());
     }
 
-    public function test_submission_alerts_site_validators_and_admins(): void
+    public function test_la_soumission_alerte_les_validateurs_du_site_et_les_admins(): void
     {
         Mail::fake();
         $admin = User::factory()->create(['role' => 'admin']);
@@ -270,7 +270,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertFalse(Notification::where('user_id', $autreSite->id)->exists());
     }
 
-    public function test_complement_names_the_part_and_its_notification_opens_that_step(): void
+    public function test_le_complement_nomme_la_partie_et_sa_notification_ouvre_cette_etape(): void
     {
         $demande = $this->makeDemande('en_analyse');
         $aCompleter = Statut::where('code', 'a_completer')->value('id');
@@ -309,7 +309,7 @@ class DemandeParcoursTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->where('complementEtape', 'pieces'));
     }
 
-    public function test_a_point_to_clarify_adds_a_required_answer_in_the_project_step(): void
+    public function test_un_point_a_preciser_ajoute_une_reponse_obligatoire_a_l_etape_projet(): void
     {
         $demande = $this->makeDemande('en_analyse');
 
@@ -347,7 +347,7 @@ class DemandeParcoursTest extends TestCase
 
     // ── Durée maximale ──
 
-    public function test_a_demande_cannot_last_more_than_six_months_from_arrival(): void
+    public function test_une_demande_ne_peut_pas_durer_plus_de_six_mois_apres_l_arrivee(): void
     {
         $arrivee = now()->addDays(3);
         $payload = fn ($fin) => $this->payload([
@@ -368,7 +368,7 @@ class DemandeParcoursTest extends TestCase
 
     // ── Arrivée sur le terrain ──
 
-    public function test_arrival_is_required_and_cannot_follow_the_start_of_activities(): void
+    public function test_l_arrivee_est_obligatoire_et_ne_peut_pas_suivre_le_debut_des_activites(): void
     {
         $this->actingAs($this->demandeur)
             ->post(route('demandes.store'), $this->payload(['date_arrivee' => '']))
@@ -388,7 +388,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertSame(now()->addDays(5)->toDateString(), $demande->date_debut->toDateString());
     }
 
-    public function test_validateur_file_counts_days_until_arrival_on_site(): void
+    public function test_la_file_du_validateur_compte_les_jours_avant_l_arrivee_sur_site(): void
     {
         // Arrivée dans 2 jours, activités dans 10 jours : le dossier est imminent
         $demande = $this->makeDemande('soumise', [
@@ -407,7 +407,7 @@ class DemandeParcoursTest extends TestCase
 
     // ── Analyse des périodes sensibles ──
 
-    public function test_submission_records_warning_overlap_and_turns_blocking_one_into_a_derogation(): void
+    public function test_la_soumission_enregistre_le_chevauchement_d_attention_et_transforme_le_bloquant_en_derogation(): void
     {
         PeriodeSensible::create([
             'site_id' => $this->site->id,
@@ -471,7 +471,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertStringContainsString('Accès accordé par dérogation', json_encode($conditions, JSON_UNESCAPED_UNICODE));
     }
 
-    public function test_a_derogation_justification_is_dropped_when_the_dates_no_longer_block(): void
+    public function test_la_justification_de_derogation_est_abandonnee_quand_les_dates_ne_bloquent_plus(): void
     {
         $this->actingAs($this->demandeur)
             ->post(route('demandes.store'), $this->payload(['derogation_motif' => 'Texte resté d\'un essai.']))
@@ -483,7 +483,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertNull($demande->derogation_motif);
     }
 
-    public function test_form_receives_upcoming_sensitive_periods(): void
+    public function test_le_formulaire_recoit_les_periodes_sensibles_a_venir(): void
     {
         PeriodeSensible::create(['site_id' => $this->site->id, 'date_debut' => now()->subDays(20)->toDateString(), 'date_fin' => now()->subDays(10)->toDateString(), 'description' => 'Passée', 'niveau_restriction' => 'bloquant']);
         PeriodeSensible::create(['site_id' => $this->site->id, 'date_debut' => now()->addDays(10)->toDateString(), 'date_fin' => now()->addDays(20)->toDateString(), 'description' => 'À venir', 'niveau_restriction' => 'bloquant']);
@@ -497,7 +497,7 @@ class DemandeParcoursTest extends TestCase
 
     // ── Annulation par le demandeur (statut « Retirée ») ──
 
-    public function test_demandeur_can_withdraw_sent_demande_with_motif(): void
+    public function test_le_demandeur_peut_retirer_une_demande_envoyee_avec_un_motif(): void
     {
         Mail::fake();
         $demande = $this->makeDemande('en_analyse');
@@ -526,7 +526,7 @@ class DemandeParcoursTest extends TestCase
         $this->assertSame('retiree', $demande->fresh()->statut->code);
     }
 
-    public function test_withdrawal_is_limited_to_author_and_undecided_demandes(): void
+    public function test_le_retrait_est_limite_a_l_auteur_et_aux_demandes_non_decidees(): void
     {
         foreach (['brouillon', 'validee', 'rejetee'] as $statut) {
             $this->actingAs($this->demandeur)->post(route('demandes.retirer', $this->makeDemande($statut)))->assertForbidden();
@@ -540,7 +540,7 @@ class DemandeParcoursTest extends TestCase
 
     // ── Filtres, pagination, export ──
 
-    public function test_validateur_list_is_filtered_and_paginated(): void
+    public function test_la_liste_du_validateur_est_filtree_et_paginee(): void
     {
         $this->makeDemande('soumise');
         $this->makeDemande('validee');
@@ -555,7 +555,7 @@ class DemandeParcoursTest extends TestCase
                 ->where('demandes.total', 1));
     }
 
-    public function test_validateur_list_accepts_several_statuts(): void
+    public function test_la_liste_du_validateur_accepte_plusieurs_statuts(): void
     {
         $this->makeDemande('en_analyse');
         $this->makeDemande('validee');
@@ -568,7 +568,7 @@ class DemandeParcoursTest extends TestCase
                 ->where('filters.statut', ['en_analyse', 'validee']));
     }
 
-    public function test_export_csv_contains_filtered_rows(): void
+    public function test_l_export_csv_contient_les_lignes_filtrees(): void
     {
         $this->makeDemande('validee');
         $this->makeDemande('rejetee');
@@ -586,12 +586,12 @@ class DemandeParcoursTest extends TestCase
         $this->assertStringContainsString('Validée', $lignes[1]);
     }
 
-    public function test_demandeur_cannot_export(): void
+    public function test_le_demandeur_ne_peut_pas_exporter(): void
     {
         $this->actingAs($this->demandeur)->get(route('validateur.demandes.export'))->assertForbidden();
     }
 
-    public function test_admin_site_search(): void
+    public function test_l_admin_recherche_des_sites(): void
     {
         Site::create(['nom' => 'Ranomafana', 'description' => '', 'polygone_coordonnees' => []]);
         $admin = User::factory()->create(['role' => 'admin']);
@@ -605,7 +605,7 @@ class DemandeParcoursTest extends TestCase
 
     // ── Référence officielle et limite d'envois ──
 
-    public function test_reference_is_computed_by_the_server_for_pages_and_dashboard(): void
+    public function test_la_reference_est_calculee_par_le_serveur_pour_les_pages_et_le_tableau_de_bord(): void
     {
         $demande = $this->makeDemande('soumise');
         $attendue = sprintf('FNB-%s-%04d', $demande->created_at->format('Y'), $demande->id);
@@ -619,7 +619,7 @@ class DemandeParcoursTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page->where('file.0.reference', $attendue));
     }
 
-    public function test_demande_submissions_are_rate_limited(): void
+    public function test_les_soumissions_de_demandes_sont_limitees_en_frequence(): void
     {
         $brouillon = ['site_id' => $this->site->id, 'type_demande_id' => $this->type->id, 'action' => 'brouillon'];
 
@@ -636,4 +636,15 @@ class DemandeParcoursTest extends TestCase
 
         $this->assertSame(20, Demande::count());
     }
+
+    // AJOUT RAPIDE : nouveau test, lancé seul par php artisan test --filter=test_le_materiel_est_enregistre
+    // Le nom commence par test_ ; payload() fournit un dossier complet prêt à soumettre, à compléter par ses changements.
+    // public function test_le_materiel_est_enregistre(): void
+    // {
+    //     $this->actingAs($this->demandeur)
+    //         ->post(route('demandes.store'), $this->payload(['materiel' => 'Drone, trépied']))
+    //         ->assertSessionHasNoErrors();
+    //
+    //     $this->assertSame('Drone, trépied', Demande::first()->materiel);
+    // }
 }

@@ -34,7 +34,7 @@ DOCUMENT_REQUIS: id_document_requis, libelle_document_requis, reutilisable
 :
 :
 RECEVOIR, 0N UTILISATEUR, 11 NOTIFICATION
-NOTIFICATION: id_notification, contenu_notification, lu_notification, date_envoi
+NOTIFICATION: id_notification, contenu_notification, etape_formulaire, lu_notification, date_envoi
 PORTER SUR, 0N DEMANDE, 01 NOTIFICATION
 :
 :
@@ -46,7 +46,7 @@ UTILISATEUR: id_utilisateur, nom_utilisateur, email_utilisateur, mot_de_passe, r
 :
 SOUMETTRE, 0N UTILISATEUR, 11 DEMANDE
 :
-DEMANDE: id_demande, titre_projet, precision_type, description_demande, objectifs_projet, date_arrivee_terrain, date_debut_activite, date_fin_activite, nombre_personnes, date_soumission, resultats_analyse
+DEMANDE: id_demande, titre_projet, precision_type, description_demande, objectifs_projet, clarification_demande, motif_derogation, date_arrivee_terrain, date_debut_activite, date_fin_activite, nombre_personnes, date_soumission, resultats_analyse
 CONTENIR, 0N DEMANDE, 11 DOCUMENT
 DOCUMENT: id_document, nom_fichier, chemin_fichier, type_document
 
@@ -84,7 +84,7 @@ AVOIR POUR STATUT, 0N STATUT, 11 DEMANDE
 DÉCIDER, 0N UTILISATEUR, 01 HISTORIQUE_STATUT
 :
 :
-HISTORIQUE_STATUT: id_historique, commentaire_statut, date_changement
+HISTORIQUE_STATUT: id_historique, commentaire_statut, partie_a_completer, date_changement
 TRACER, 0N DEMANDE, 11 HISTORIQUE_STATUT
 :
 :

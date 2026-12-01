@@ -54,6 +54,15 @@ defineEmits(['type-change']);
         <textarea id="objectifs" v-model="form.objectifs" class="gf-textarea" rows="3" required placeholder="Ex : réaliser une série de photographies pour une campagne de communication"></textarea>
         <InputError class="gf-error" :message="form.errors.objectifs" />
     </div>
+    <!-- AJOUT RAPIDE : nouveau champ de saisie (déclaré dans useForm de Demandes/Create.vue et validé par DemandeRequest)
+    <div>
+        <label class="gf-label" for="materiel">Matériel de prise de vue</label>
+        <textarea id="materiel" v-model="form.materiel" class="gf-textarea" rows="2" maxlength="500" placeholder="Ex : drone, trépied, éclairage"></textarea>
+        <InputError class="gf-error" :message="form.errors.materiel" />
+    </div>
+    Liste déroulante : <select id="materiel" v-model="form.materiel" class="gf-input"><option value="">Choisir</option><option>Drone</option></select>
+    Case à cocher : <label><input v-model="form.drone_utilise" type="checkbox" /> Un drone sera utilisé</label>
+    -->
     <!-- N'apparaît que si le validateur a demandé un point à clarifier -->
     <div v-if="clarificationDemandee" class="clarification">
         <label class="gf-label" for="clarification">Votre clarification</label>
